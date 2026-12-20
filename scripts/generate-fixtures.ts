@@ -184,7 +184,7 @@ const BASE_SONAR_WORKFLOW = `name: SonarQube
 
 on:
   push:
-    branches: [main]
+    branches: [main, "salvage/**"]
   pull_request:
 
 jobs:
