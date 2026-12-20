@@ -1,0 +1,7 @@
+{
+  "pr": 26,
+  "category": "broken",
+  "title": "Rewrite formatNumber",
+  "body": "Shorter formatNumber.",
+  "branch": "fixture/pr-26"
+}

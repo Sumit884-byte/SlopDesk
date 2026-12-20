@@ -1,0 +1,12 @@
+{
+  "pr": 24,
+  "category": "wrong-issue",
+  "title": "Fixes #108: add isEven zero test",
+  "body": "Fixes #108.\n\nAdds a test for isEven(0).",
+  "branch": "fixture/pr-24",
+  "issue": {
+    "number": 108,
+    "title": "formatPercent should use two decimals",
+    "body": "formatPercent(1, 3) currently returns '33.3%'. It should return '33.33%'. Change formatPercent() in src/format.js and update its test."
+  }
+}

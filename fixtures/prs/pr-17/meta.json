@@ -1,0 +1,12 @@
+{
+  "pr": 17,
+  "category": "wrong-issue",
+  "title": "Fixes #101: add formatPercent tests",
+  "body": "Fixes #101.\n\nAdds a test for formatPercent(2, 4).",
+  "branch": "fixture/pr-17",
+  "issue": {
+    "number": 101,
+    "title": "add() should accept more than two numbers",
+    "body": "add(1, 2, 3) should return 6. Make add() accept any number of arguments in src/calc.js. Add tests."
+  }
+}

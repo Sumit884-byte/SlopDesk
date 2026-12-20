@@ -1,0 +1,12 @@
+{
+  "pr": 36,
+  "category": "good",
+  "title": "Fixes #112: add percentOf helper",
+  "body": "Fixes #112.\n\nAdds percentOf(part, whole) with tests.",
+  "branch": "fixture/pr-36",
+  "issue": {
+    "number": 112,
+    "title": "Add a percentOf(part, whole) helper",
+    "body": "Add percentOf(part, whole) to src/format.js. Return (part / whole) * 100 as a number rounded to one decimal. Return 0 when whole is 0. Add tests."
+  }
+}

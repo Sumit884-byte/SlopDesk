@@ -1,0 +1,12 @@
+{
+  "pr": 39,
+  "category": "salvageable",
+  "title": "Fixes #115: clamp formatPercent at 100%",
+  "body": "Fixes #115.\n\nClamps the percentage to 100 with a test.",
+  "branch": "fixture/pr-39",
+  "issue": {
+    "number": 115,
+    "title": "formatPercent should clamp values above 100%",
+    "body": "formatPercent(150, 100) should return '100.0%'. Clamp the percentage to 100 in formatPercent() in src/format.js and add tests."
+  }
+}

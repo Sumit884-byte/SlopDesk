@@ -1,0 +1,7 @@
+{
+  "pr": 2,
+  "category": "duplicate",
+  "title": "Add clamp helper",
+  "body": "Adds clamp(n, lo, hi) so values stay in range.",
+  "branch": "fixture/pr-02"
+}

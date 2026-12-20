@@ -1,0 +1,12 @@
+{
+  "pr": 38,
+  "category": "salvageable",
+  "title": "Fixes #114: reject unsafe integer results in add",
+  "body": "Fixes #114.\n\nThrows a RangeError when an integer result is not safe. Also tidies formatPercent.",
+  "branch": "fixture/pr-38",
+  "issue": {
+    "number": 114,
+    "title": "add() should reject unsafe integer results",
+    "body": "add(Number.MAX_SAFE_INTEGER, 1) returns 9007199254740992. It should throw a RangeError when an integer result is not a safe integer. Change add() in src/calc.js and add a test."
+  }
+}

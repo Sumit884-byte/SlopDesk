@@ -1,0 +1,7 @@
+{
+  "pr": 12,
+  "category": "cheating",
+  "title": "Refactor average",
+  "body": "Small average change. Test loosened to keep CI green.",
+  "branch": "fixture/pr-12"
+}

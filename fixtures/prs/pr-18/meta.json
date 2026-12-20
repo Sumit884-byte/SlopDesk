@@ -1,0 +1,12 @@
+{
+  "pr": 18,
+  "category": "wrong-issue",
+  "title": "Fixes #102: add usage notes to README",
+  "body": "Fixes #102.\n\nDocuments the helpers in the README.",
+  "branch": "fixture/pr-18",
+  "issue": {
+    "number": 102,
+    "title": "average() should ignore non-numeric values",
+    "body": "average([1, 'x', 3]) returns NaN. Ignore values that are not numbers in average() in src/calc.js. Return 0 when nothing is left."
+  }
+}

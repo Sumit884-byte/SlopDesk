@@ -1,0 +1,7 @@
+{
+  "pr": 3,
+  "category": "duplicate",
+  "title": "Add round helper to format",
+  "body": "Adds a round(value, digits) helper with tests.",
+  "branch": "fixture/pr-03"
+}

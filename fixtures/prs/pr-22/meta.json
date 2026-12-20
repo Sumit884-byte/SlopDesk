@@ -1,0 +1,12 @@
+{
+  "pr": 22,
+  "category": "wrong-issue",
+  "title": "Fixes #106: add square helper",
+  "body": "Fixes #106.\n\nAdds a small square() helper with a test.",
+  "branch": "fixture/pr-22",
+  "issue": {
+    "number": 106,
+    "title": "formatNumber should group thousands",
+    "body": "formatNumber(1234567.891, 2) should return '1,234,567.89'. Add digit grouping in formatNumber() in src/format.js."
+  }
+}

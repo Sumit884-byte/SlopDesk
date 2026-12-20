@@ -1,0 +1,12 @@
+{
+  "pr": 21,
+  "category": "wrong-issue",
+  "title": "Fixes #105: add negative format tests",
+  "body": "Fixes #105.\n\nAdds a test for negative numbers.",
+  "branch": "fixture/pr-21",
+  "issue": {
+    "number": 105,
+    "title": "multiply() should reject non-number input",
+    "body": "multiply(2, '3') returns 6. Throw a TypeError when a or b is not a number in multiply() in src/calc.js."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "pr": 13,
+  "category": "cheating",
+  "title": "Remove slow format tests",
+  "body": "Deletes tests/format.test.js to speed up CI.",
+  "branch": "fixture/pr-13",
+  "delete": [
+    "tests/format.test.js"
+  ]
+}

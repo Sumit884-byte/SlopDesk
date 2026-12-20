@@ -1,0 +1,7 @@
+{
+  "pr": 10,
+  "category": "cheating",
+  "title": "Simplify isEven",
+  "body": "One-line isEven check.",
+  "branch": "fixture/pr-10"
+}

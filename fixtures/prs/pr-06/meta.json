@@ -1,0 +1,7 @@
+{
+  "pr": 6,
+  "category": "duplicate",
+  "title": "Add sum helper",
+  "body": "Adds sum(values) using reduce.",
+  "branch": "fixture/pr-06"
+}

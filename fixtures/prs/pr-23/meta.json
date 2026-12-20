@@ -1,0 +1,12 @@
+{
+  "pr": 23,
+  "category": "wrong-issue",
+  "title": "Fixes #107: document format helpers",
+  "body": "Fixes #107.\n\nAdds doc comments to formatNumber and formatPercent.",
+  "branch": "fixture/pr-23",
+  "issue": {
+    "number": 107,
+    "title": "isEven() should reject non-integer input",
+    "body": "isEven(2.5) returns false. Throw a TypeError when n is not an integer in isEven() in src/calc.js."
+  }
+}

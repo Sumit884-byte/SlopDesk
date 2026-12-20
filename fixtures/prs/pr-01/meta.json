@@ -1,0 +1,7 @@
+{
+  "pr": 1,
+  "category": "duplicate",
+  "title": "Add clamp helper to calc",
+  "body": "Adds a clamp(value, min, max) helper with tests.",
+  "branch": "fixture/pr-01"
+}

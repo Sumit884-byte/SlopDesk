@@ -1,0 +1,7 @@
+{
+  "pr": 8,
+  "category": "duplicate",
+  "title": "Add formatBytes helper",
+  "body": "Formats sizes with a 1024 constant.",
+  "branch": "fixture/pr-08"
+}

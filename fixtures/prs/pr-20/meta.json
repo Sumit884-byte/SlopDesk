@@ -1,0 +1,12 @@
+{
+  "pr": 20,
+  "category": "wrong-issue",
+  "title": "Fixes #104: simplify multiply",
+  "body": "Fixes #104.\n\nMakes multiply read its operands in a different order (same result).",
+  "branch": "fixture/pr-20",
+  "issue": {
+    "number": 104,
+    "title": "formatPercent should return '0.0%' when whole is zero",
+    "body": "Keep one decimal like the other outputs: formatPercent(0, 0) should return '0.0%'. Change formatPercent() in src/format.js and update its test."
+  }
+}

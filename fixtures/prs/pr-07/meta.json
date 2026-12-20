@@ -1,0 +1,7 @@
+{
+  "pr": 7,
+  "category": "duplicate",
+  "title": "Add formatBytes helper",
+  "body": "Formats a byte count as B or KB.",
+  "branch": "fixture/pr-07"
+}

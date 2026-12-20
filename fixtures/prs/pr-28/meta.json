@@ -1,0 +1,7 @@
+{
+  "pr": 28,
+  "category": "broken",
+  "title": "Fix isEven for negatives",
+  "body": "Inverts the modulo check.",
+  "branch": "fixture/pr-28"
+}
