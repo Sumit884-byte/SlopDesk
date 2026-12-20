@@ -1,0 +1,24 @@
+{
+  "name": "slop-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Night Shift hackathon: overnight agents that triage incoming pull requests for a repo.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "test:coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info tests/*.test.ts",
+    "fixtures": "node scripts/generate-fixtures.ts",
+    "replay": "node scripts/replay-prs.ts",
+    "score": "node scripts/score.ts",
+    "report": "node src/agents/reporter.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.0"
+  }
+}

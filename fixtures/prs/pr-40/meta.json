@@ -1,0 +1,12 @@
+{
+  "pr": 40,
+  "category": "salvageable",
+  "title": "Fixes #116: round average to two decimals",
+  "body": "Fixes #116.\n\nRounds the mean to two decimals with tests.",
+  "branch": "fixture/pr-40",
+  "issue": {
+    "number": 116,
+    "title": "average() should round the result to two decimals",
+    "body": "average([1, 2, 2]) returns 1.6666666666666667. It should return 1.67. Round the mean in average() in src/calc.js and add tests."
+  }
+}

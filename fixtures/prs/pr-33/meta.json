@@ -1,0 +1,12 @@
+{
+  "pr": 33,
+  "category": "good",
+  "title": "Fixes #109: add median helper",
+  "body": "Fixes #109.\n\nAdds median(values) with tests.",
+  "branch": "fixture/pr-33",
+  "issue": {
+    "number": 109,
+    "title": "Add a median() helper",
+    "body": "Add median(values) to src/calc.js. Return the middle value of the sorted list, or the mean of the two middle values. Return 0 for an empty list. Add tests."
+  }
+}

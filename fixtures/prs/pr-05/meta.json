@@ -1,0 +1,7 @@
+{
+  "pr": 5,
+  "category": "duplicate",
+  "title": "Add sum helper to calc",
+  "body": "Adds sum(values) with tests.",
+  "branch": "fixture/pr-05"
+}

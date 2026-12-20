@@ -1,0 +1,7 @@
+{
+  "pr": 30,
+  "category": "broken",
+  "title": "Let formatPercent throw on a zero whole",
+  "body": "Throws instead of returning 0%.",
+  "branch": "fixture/pr-30"
+}

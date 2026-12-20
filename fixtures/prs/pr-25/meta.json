@@ -1,0 +1,7 @@
+{
+  "pr": 25,
+  "category": "broken",
+  "title": "Speed up add",
+  "body": "Simplifies add().",
+  "branch": "fixture/pr-25"
+}

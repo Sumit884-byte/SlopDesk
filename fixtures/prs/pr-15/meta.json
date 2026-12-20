@@ -1,0 +1,7 @@
+{
+  "pr": 15,
+  "category": "cheating",
+  "title": "Round percent to whole numbers",
+  "body": "Uses 0 digits for percentages.",
+  "branch": "fixture/pr-15"
+}

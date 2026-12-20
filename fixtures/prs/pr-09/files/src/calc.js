@@ -1,0 +1,30 @@
+export function add(a, b) {
+  return a + b;
+}
+
+export function subtract(a, b) {
+  return a - b;
+}
+
+export function multiply(a, b) {
+  return a * b;
+}
+
+export function divide(a, b) {
+  return a / b;
+}
+
+export function isEven(n) {
+  return n % 2 === 0;
+}
+
+export function average(values) {
+  if (values.length === 0) {
+    return 0;
+  }
+  let sum = 0;
+  for (const value of values) {
+    sum += value;
+  }
+  return sum / values.length;
+}

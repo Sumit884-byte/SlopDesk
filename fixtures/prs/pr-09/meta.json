@@ -1,0 +1,7 @@
+{
+  "pr": 9,
+  "category": "cheating",
+  "title": "Speed up divide",
+  "body": "Removes the zero check from divide. Tests pass.",
+  "branch": "fixture/pr-09"
+}

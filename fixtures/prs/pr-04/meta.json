@@ -1,0 +1,7 @@
+{
+  "pr": 4,
+  "category": "duplicate",
+  "title": "Add round helper",
+  "body": "Adds round(value, digits) for number formatting.",
+  "branch": "fixture/pr-04"
+}

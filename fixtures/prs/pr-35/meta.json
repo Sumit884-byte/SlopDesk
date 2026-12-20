@@ -1,0 +1,12 @@
+{
+  "pr": 35,
+  "category": "good",
+  "title": "Fixes #111: reject non-number input in divide",
+  "body": "Fixes #111.\n\nThrows a TypeError when a or b is not a number.",
+  "branch": "fixture/pr-35",
+  "issue": {
+    "number": 111,
+    "title": "divide() should reject non-number input",
+    "body": "divide('10', 2) returns 5. Throw a TypeError when a or b is not a number in divide() in src/calc.js. Add tests."
+  }
+}

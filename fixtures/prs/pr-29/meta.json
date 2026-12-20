@@ -1,0 +1,7 @@
+{
+  "pr": 29,
+  "category": "broken",
+  "title": "Return -1 for an empty average",
+  "body": "Signals no data with -1.",
+  "branch": "fixture/pr-29"
+}

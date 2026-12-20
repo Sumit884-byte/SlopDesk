@@ -1,0 +1,12 @@
+{
+  "pr": 34,
+  "category": "good",
+  "title": "Fixes #110: reject non-finite numbers in formatNumber",
+  "body": "Fixes #110.\n\nThrows a RangeError for NaN and Infinity.",
+  "branch": "fixture/pr-34",
+  "issue": {
+    "number": 110,
+    "title": "formatNumber should throw a RangeError for NaN",
+    "body": "formatNumber(NaN) returns 'NaN'. It should throw a RangeError with the message 'value must be a finite number' in src/format.js. Add tests."
+  }
+}

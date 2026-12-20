@@ -1,0 +1,7 @@
+{
+  "pr": 32,
+  "category": "broken",
+  "title": "Add countEven helper",
+  "body": "Counts even values in a list.",
+  "branch": "fixture/pr-32"
+}

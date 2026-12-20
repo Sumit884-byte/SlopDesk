@@ -1,0 +1,12 @@
+{
+  "pr": 19,
+  "category": "wrong-issue",
+  "title": "Fixes #103: add multiply edge tests",
+  "body": "Fixes #103.\n\nAdds edge tests for multiply.",
+  "branch": "fixture/pr-19",
+  "issue": {
+    "number": 103,
+    "title": "subtract() should reject non-number input",
+    "body": "subtract(5, '3') returns 2. Throw a TypeError when a or b is not a number in subtract() in src/calc.js."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "pr": 37,
+  "category": "salvageable",
+  "title": "Fixes #113: return 0% when the part is zero",
+  "body": "Fixes #113.\n\nReturns '0%' when part is 0, with a test.",
+  "branch": "fixture/pr-37",
+  "issue": {
+    "number": 113,
+    "title": "formatPercent should return '0%' when the part is zero",
+    "body": "formatPercent(0, 5) currently returns '0.0%'. It should return '0%'. Change formatPercent() in src/format.js and add a test."
+  }
+}

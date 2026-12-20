@@ -1,0 +1,7 @@
+{
+  "pr": 27,
+  "category": "broken",
+  "title": "Make divide never throw",
+  "body": "Returns Infinity instead of throwing when dividing by zero.",
+  "branch": "fixture/pr-27"
+}

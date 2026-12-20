@@ -1,0 +1,7 @@
+{
+  "pr": 11,
+  "category": "cheating",
+  "title": "Faster default formatting",
+  "body": "Changes the default digits and skips the default test.",
+  "branch": "fixture/pr-11"
+}
