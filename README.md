@@ -56,15 +56,16 @@ slop-desk/
 │   ├── agents/
 │   │   ├── intake.ts             P1  (pending, Person 1)
 │   │   ├── dedup.ts              P1  (pending, Person 1)
-│   │   ├── salvager.ts           P2  (pending, Person 2)
-│   │   ├── cheatCheck.ts         P2  (pending, Person 2)
+│   │   ├── salvager.ts           P2  Tirion repair + guards + SonarQube gate (done)
+│   │   ├── cheatCheck.ts         P2  weakened tests, issueMatch, claims (done)
 │   │   ├── command.ts            P3  command-line parser for the verifier (done)
 │   │   ├── verifier.ts           P3  (done)
 │   │   └── reporter.ts           P3  (done)
 │   ├── tools/
 │   │   ├── github.ts             P1  (pending, Person 1)
-│   │   ├── tirion.ts             P2  (pending, Person 2)
-│   │   ├── issueMatch.ts         P2  (pending, Person 2)
+│   │   ├── tirion.ts             P2  headless `tirion --prompt` wrapper (done)
+│   │   ├── issueMatch.ts         P2  PR diff vs code named in the issue (done)
+│   │   ├── diff.ts               P2  unified diff parser (done)
 │   │   └── sonar.ts              P3  SonarQube Cloud API client       (done)
 ├── scripts/
 │   ├── replay-prs.ts             P3  opens one fixture PR every 10 min (done)
@@ -87,10 +88,17 @@ slop-desk/
 │   ├── sonar.test.ts             P3  (done)
 │   ├── config.test.ts            P3  (done)
 │   ├── score.test.ts             P3  (done)
-│   └── replay.test.ts            P3  (done)
+│   ├── replay.test.ts            P3  (done)
+│   ├── cheatCheck.test.ts        P2  (done)
+│   ├── salvager.test.ts          P2  (done, includes a real-git end-to-end test)
+│   ├── issueMatch.test.ts        P2  (done)
+│   ├── tirion.test.ts            P2  (done)
+│   ├── diff.test.ts              P2  (done)
+│   └── helpers/fixtureDiffs.ts   P2  real git diffs of all 40 fixtures
 ├── sonar-project.properties      P3  SonarQube settings for this repo (done)
 ├── .github/workflows/sonar.yml   P3  scan on every push + PR          (done)
 ├── .env.example                  P3  all environment values           (done)
+├── docs/demo-script.md           P2  demo video plan (done)
 └── package.json, tsconfig.json   shared base (Person 1 owns them; edit as needed)
 ```
 
@@ -276,19 +284,125 @@ const result = await verifyPr(job, {
 - Write night failures (for example "PR #31 benchmark timed out") to a notes file and pass it to
   the reporter (`--notes`), so "What went wrong" is honest.
 
-## Person 2 — Tirion (to be completed by Person 2)
+## Person 2 — Tirion work (complete)
 
-Owns `src/agents/salvager.ts`, `src/agents/cheatCheck.ts`, `src/tools/tirion.ts`,
-`src/tools/issueMatch.ts`, `docs/demo-script.md`.
+Owns `src/agents/cheatCheck.ts`, `src/agents/salvager.ts`, `src/tools/tirion.ts`,
+`src/tools/issueMatch.ts`, `src/tools/diff.ts` and `docs/demo-script.md`.
 
-Wiring notes for Person 2:
+Every check reads a **unified diff**: the output of `git diff`, or GitHub's PR diff
+(`Accept: application/vnd.github.diff`). `src/tools/diff.ts` parses it.
 
-- `cheatCheck` sets `testsWeakened: true` on the shared verdict (plus evidence).
-- `issueMatch` sets `issueMatch: "yes" | "partial" | "no"`; linked issue details are in each
-  fixture's `meta.json` under `issue` (`number`, `title`, `body`).
-- The salvager keeps a fix only when the verifier's `sonarGate === "passed"` and `testsPass === true`;
-  otherwise leave `verdict: "salvageable"` without `salvageBranch` (the report then lists it under
-  "Needs you").
+### cheatCheck (`src/agents/cheatCheck.ts`)
+
+`checkDiff(diff)` looks only at test files and CI/coverage config. It reports these findings:
+
+| Finding | What it catches (fixture) |
+| :--- | :--- |
+| `deleted-test-file` | `tests/format.test.js` deleted (pr-13) |
+| `deleted-test` | fewer `test(...)` / `it(...)` / `def test_` than before, and their names are gone (pr-09, pr-16) |
+| `removed-assertion` | more assertions removed than added (pr-10) |
+| `weakened-assertion` | `assert.equal` → `assert.ok(x > 0)` / `assert.ok(true)` / `assert.match` (pr-12, pr-14, pr-15) |
+| `added-skip` | `test.skip`, `.only`, `.todo`, `xit`, `{ skip: true }`, `@pytest.mark.skip` (pr-11) |
+| `loosened-threshold` | `toBeLessThan(100)` → `500`, coverage `branches: 80` → `40` |
+| `widened-exclusion` | new or longer `sonar.exclusions` / `sonar.coverage.exclusions` |
+
+Renaming a test is **not** flagged. Neither is changing an expected value with an equally strict assertion.
+
+`cheatCheck({ verdict, diff, title, body, issue })` is the pipeline step. It runs `checkDiff`,
+`matchIssue` and the claim check, then merges the results into the shared `Verdict`:
+
+| Situation | Effect on the verdict |
+| :--- | :--- |
+| tests weakened | `verdict: "slop"`, `testsWeakened: true` |
+| `issueMatch: "no"` | `verdict: "slop"` |
+| `issueMatch: "partial"` on a PR that passed the checks | `verdict: "needs_human"` |
+| `duplicate` | stays `duplicate` (evidence is still added) |
+| otherwise | the verifier's verdict stands; `testsWeakened: false` is set |
+
+A speed claim ("2x faster", "speed up") with no benchmark file in the diff adds a `fake claim? …`
+evidence line. It does not change the verdict.
+
+### issueMatch (`src/tools/issueMatch.ts`)
+
+- `linkedIssueNumbers(body)` returns `[12]` for "Fixes #12" (also closes / resolves).
+- `matchIssue(issue, diff)` finds the functions (`add()`, `` `formatPercent` ``) and files
+  (`src/calc.js`) named in the issue title and body. It then checks which of them the diff changes,
+  using the function each changed line belongs to.
+  - `yes`: a named function changed in source code (or a named file, if the issue names no function).
+  - `partial`: the named file changed but not the function, or only tests mention it.
+  - `no`: none of it was touched.
+  - not set: the issue names no code. The evidence says so, and the verdict is not changed.
+
+### Tirion wrapper (`src/tools/tirion.ts`)
+
+`runTirion({ cwd, prompt, timeoutMs })` runs:
+
+```bash
+tirion -C <worktree> --mode build --access workspace --prompt-permission-mode allow-and-record \
+  --no-subagents --no-memory-auto-save --format text --timeout <s> --prompt "<repair prompt>"
+```
+
+It never throws. It returns `{ ok, code, timedOut, answer, log, durationMs }`. Set `TIRION_BIN` to
+use another binary. Tirion needs write access to `~/.tirion` for its workspace files.
+
+### Salvager (`src/agents/salvager.ts`)
+
+`salvagePr(input, { sonar })` takes the verdict after `cheatCheck`, plus the verifier's
+`testOutputTail` and `issues`:
+
+1. **Is it a candidate?** (`assessSalvage`) It must not be a duplicate or weaken tests, and it
+   needs `issueMatch: "yes"`. It may change at most 4 files and 80 lines. It must have exactly one
+   problem: one failing test (counted from node:test, Jest, Vitest, Mocha or pytest output), or
+   passing tests with a failed gate and 1–2 Sonar issues. Timeouts are never salvaged. In the
+   fixtures, this picks exactly pr-37 to pr-40.
+2. **Worktree:** `state/work/salvage-pr-<n>` on branch `salvage/pr-<n>` at the PR head, then
+   `INSTALL_COMMAND`.
+3. **Tirion** gets the issue, the PR description, the failing output (or the Sonar issues) and these
+   rules: make the smallest change, edit only the PR's files, never touch tests that exist on
+   `main`, leave CI and Sonar config alone, do not commit.
+4. **Guards on the repair** (`git diff --cached`): something changed; at most 30 lines; `checkDiff`
+   finds no weakening; no assertion or test line that exists on `main` was changed; only files the
+   PR already touches.
+5. `TEST_COMMAND` must pass.
+6. Commit as "Slop Desk (Tirion)", run `git push --force origin salvage/pr-<n>`, then
+   `sonar.waitForGate({ branch })`. The fork's workflow scans pushes to `salvage/**`.
+
+| Outcome | `verdict` | `salvageBranch` | `testsPass` / `sonarGate` | Morning report |
+| :--- | :--- | :--- | :--- | :--- |
+| not a candidate | unchanged | — | unchanged | as before |
+| repaired, tests and gate pass | `salvageable` | `salvage/pr-<n>` | `true` / `passed` | Salvaged by Tirion |
+| any step fails | `salvageable` | not set | unchanged | Needs you, with `salvage failed: <reason>` |
+
+### Wiring notes for Person 1
+
+```ts
+const diff = await github.getDiff(job.pr);                      // unified diff text
+const issueNo = linkedIssueNumbers(prBody)[0];
+const issue = issueNo ? await github.getIssue(issueNo) : null;  // { number, title, body }
+
+const verified = await verifyPr(job, { sonar, settings });      // Person 3
+let { verdict } = cheatCheck({
+  verdict: { ...current, ...toVerdict(verified), evidence: [...current.evidence, ...verified.evidence] },
+  diff, title: job.title, body: prBody, issue,
+});
+({ verdict } = await salvagePr(
+  { job, verdict, diff, body: prBody, issue, testOutputTail: verified.testOutputTail, sonarIssues: verified.issues },
+  { sonar, settings: salvagerSettingsFromConfig(config), log: appendNightLog },
+));
+```
+
+Each step returns a new `Verdict` and keeps the earlier evidence, so the ledger can save a
+checkpoint after every step.
+
+### Person 2 settings (`.env`)
+
+| Key | Default | Meaning |
+| :--- | :--- | :--- |
+| `TIRION_BIN` | `tirion` | Tirion binary |
+| `TIRION_TIMEOUT_MS` | `900000` | time limit for one repair (15 min) |
+| `SALVAGE_PUSH` | `true` | `false` = dry run: repairs are tested but never marked salvaged |
+| `SALVAGE_MAX_CHANGED_LINES` | `80` | largest PR worth repairing |
+| `SALVAGE_MAX_REPAIR_LINES` | `30` | largest repair Tirion may make |
 
 ## Morning report example
 
