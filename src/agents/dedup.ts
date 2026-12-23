@@ -64,7 +64,8 @@ export function fingerprint(pr: number, diffOrFiles: string | FileDiff[]): Dedup
       }
     }
   }
-  return { pr, files: [...paths].sort(), shingles: [...shingles].sort() };
+  const byText = (a: string, b: string): number => a.localeCompare(b);
+  return { pr, files: [...paths].sort(byText), shingles: [...shingles].sort(byText) };
 }
 
 /** Jaccard similarity of two sets; two empty sets are not similar (0). */

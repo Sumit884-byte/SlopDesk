@@ -204,7 +204,9 @@ async function main(argv: string[]): Promise<void> {
   const logPath = join(runDir, "night.log");
   const notesPath = join(runDir, "notes.txt");
   const log = (line: string): void => {
-    const stamped = `${new Date().toISOString()} ${line}`;
+    // One log line per call: control characters (CR/LF from PR titles, git output) are escaped.
+    const safe = line.replace(/[\u0000-\u001f\u007f]/g, (char) => `\\x${char.charCodeAt(0).toString(16).padStart(2, "0")}`);
+    const stamped = `${new Date().toISOString()} ${safe}`;
     console.log(stamped);
     appendFileSync(logPath, `${stamped}\n`, "utf8");
   };

@@ -166,7 +166,7 @@ export class GitHubClient implements GitHubReader {
 export function loadFixtureIssues(dir = "fixtures/prs"): Map<number, LinkedIssue> {
   const issues = new Map<number, LinkedIssue>();
   if (!existsSync(dir)) return issues;
-  for (const name of readdirSync(dir).sort()) {
+  for (const name of readdirSync(dir).sort((a, b) => a.localeCompare(b))) {
     const metaPath = join(dir, name, "meta.json");
     if (!existsSync(metaPath)) continue;
     try {
