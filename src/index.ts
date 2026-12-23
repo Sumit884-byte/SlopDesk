@@ -196,7 +196,9 @@ async function main(argv: string[]): Promise<void> {
   readDotEnv(".env");
   const args = parseArgs(argv);
   if (args.dryRun) process.env.SALVAGE_PUSH = "false";
-  const config = loadConfig();
+  const loaded = loadConfig();
+  // The verifier and salvager run `git -C <dir>` with that same dir as cwd: paths must be absolute.
+  const config: Config = { ...loaded, prRepoDir: resolve(loaded.prRepoDir), workDir: resolve(loaded.workDir) };
 
   const date = reportDate(new Date(), config.reportTimezone);
   const runDir = join("runs", date);
