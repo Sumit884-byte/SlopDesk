@@ -210,7 +210,8 @@ test("getIssues maps issues and reads every page", async () => {
   assert.equal(firstUrl.pathname, "/api/issues/search");
   assert.equal(firstUrl.searchParams.get("resolved"), "false");
   assert.equal(firstUrl.searchParams.get("ps"), "100");
-  assert.equal(firstUrl.searchParams.get("projectKey"), "p");
+  assert.equal(firstUrl.searchParams.get("componentKeys"), "p");
+  assert.equal(firstUrl.searchParams.get("projectKey"), null);
   assert.equal(firstUrl.searchParams.get("pullRequest"), "9");
 });
 
