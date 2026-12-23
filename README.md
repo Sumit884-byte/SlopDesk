@@ -19,7 +19,7 @@ Built with **Tirion** (Sonar's coding agent), run on **Omega** (Future AGI), gat
   repair passed the tests and the SonarQube gate.
 - Two real resumes after the process was killed: PR #12 after `dedup`, PR #39 after `cheatCheck`.
 - What fell short: the unattended run was far shorter than the 6 hours the hackathon asks for
-  (the final run log covers about 27 minutes), because setup took most of the night.
+  (the final run log covers about 26 minutes), because setup took most of the night.
 
 ## What it catches
 
@@ -456,7 +456,7 @@ Good morning. Slop Desk triaged 8 pull requests while you were asleep.
 
 - [x] Public GitHub repo with a README that explains what the agents do and how to run them
 - [x] SonarQube Cloud project link
-- [ ] Run log of at least 6 hours: not met, the live run covers about 27 minutes (see above)
+- [ ] Run log of at least 6 hours: not met, the live run covers about 26 minutes (see above)
 - [x] Pull-the-plug test: two real resumes in the live run, shown in the demo video
 - [x] Demo video, 3 minutes or less
 - [x] Feedback on Tirion and Omega (in the submission form)
