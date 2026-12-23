@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slop Desk: morning dashboard</title>
+<style>
+  :root { --bg:#0b1220; --panel:#111a2e; --line:#1f2a44; --ink:#e6ecf5; --muted:#8a97b0;
+          --good:#22c55e; --dup:#a78bfa; --slop:#f87171; --salv:#f59e0b; --human:#60a5fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.5 Inter, system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:28px 40px 8px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  h1 { margin:0; font-size:28px; letter-spacing:-.02em; }
+  header .sub { color:var(--muted); }
+  main { padding: 8px 40px 40px; }
+  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:12px; margin:16px 0 22px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .stat b { display:block; font-size:30px; letter-spacing:-.02em; }
+  .stat span { color:var(--muted); font-size:13px; }
+  .row { display:grid; grid-template-columns: 2fr 1fr; gap:16px; }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; } header, main { padding-left:16px; padding-right:16px; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; min-width:0; }
+  .panel h2 { margin:0 0 12px; font-size:15px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .filters button { background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; font:inherit; font-size:13px; }
+  .filters button.on { background:var(--ink); color:var(--bg); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:10px; }
+  .card { border:1px solid var(--line); border-left:4px solid var(--c); border-radius:10px; padding:10px 12px; background:#0e1627; cursor:pointer; min-width:0; }
+  .card .top { display:flex; justify-content:space-between; gap:8px; align-items:center; }
+  .card .pr { font-weight:700; }
+  .tag { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--c); }
+  .miss { font-size:11px; color:var(--slop); border:1px solid var(--slop); border-radius:999px; padding:0 6px; margin-left:6px; }
+  .ev { color:var(--muted); font-size:12.5px; margin-top:4px; overflow-wrap:anywhere; }
+  .card:not(.open) .ev li:nth-child(n+2) { display:none; }
+  .ev ul { margin:0; padding-left:16px; }
+  .card a { color:var(--human); }
+  .log { font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color:#b9c4d8; max-height:300px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .log .hl { color:#34d399; }
+  .salv a { display:block; color:var(--ink); text-decoration:none; padding:8px 10px; border:1px solid var(--line); border-radius:8px; margin-bottom:8px; }
+  .salv a:hover { border-color:var(--salv); }
+  .salv small { color:var(--muted); display:block; overflow-wrap:anywhere; }
+  footer { color:var(--muted); font-size:12px; padding: 0 40px 30px; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Slop Desk</h1>
+  <span class="sub" id="sub">Loading the night's results…</span>
+</header>
+<main>
+  <section class="stats" id="stats"></section>
+  <div class="row">
+    <section class="panel">
+      <h2>Pull requests</h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+    <div style="display:grid; gap:16px; align-content:start; min-width:0">
+      <section class="panel salv"><h2>Salvaged by Tirion</h2><div id="salv"></div></section>
+      <section class="panel"><h2>Crash resumes (kill -9)</h2><div class="log" id="resumes"></div></section>
+      <section class="panel"><h2>Night log</h2><div class="log" id="log"></div></section>
+    </div>
+  </div>
+</main>
+<footer>
+  Read straight from <a href="../verdicts/">verdicts/</a>, <a href="../runs/score.json">runs/score.json</a> and
+  <a href="../runs/2026-12-23/night.log">runs/2026-12-23/night.log</a> in
+  <a href="https://github.com/Sumit884-byte/SlopDesk">the repo</a>. Built with Tirion, run on Omega, gated by SonarQube Cloud.
+</footer>
+<script>
+const REPO = "https://github.com/Sumit884-byte/calc-kit";
+const LOG = "../runs/2026-12-23/night.log";
+const COLORS = { good:"var(--good)", duplicate:"var(--dup)", slop:"var(--slop)", salvageable:"var(--salv)", needs_human:"var(--human)" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+let verdicts = [], score = { entries: [] }, filter = "all";
+
+async function load() {
+  const nums = Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(2, "0"));
+  const [vs, sc, log] = await Promise.all([
+    Promise.all(nums.map(n => fetch(`../verdicts/pr-${n}.json`).then(r => r.ok ? r.json() : null).catch(() => null))),
+    fetch("../runs/score.json").then(r => r.json()).catch(() => ({ entries: [] })),
+    fetch(LOG).then(r => r.text()).catch(() => ""),
+  ]);
+  verdicts = vs.filter(Boolean);
+  score = sc;
+  render(log);
+}
+
+function render(log) {
+  const miss = new Map(score.entries.filter(e => !e.matched).map(e => [e.pr, e]));
+  const matched = score.entries.filter(e => e.matched).length;
+  const count = v => verdicts.filter(x => x.verdict === v).length;
+  const salvaged = verdicts.filter(v => v.salvageBranch);
+  const lines = log.split("\n").filter(Boolean);
+  const resumes = lines.filter(l => /was interrupted after|resuming after/.test(l));
+  const t0 = lines[0]?.slice(0, 24), t1 = lines.at(-1)?.slice(0, 24);
+  document.getElementById("sub").textContent =
+    `${verdicts.length} pull requests triaged overnight on calc-kit` + (t0 ? ` · ${new Date(t0).toLocaleString()} → ${new Date(t1).toLocaleTimeString()}` : "");
+
+  const stats = [
+    [`${matched}/${score.entries.length || verdicts.length}`, "verdicts match the answer key"],
+    [count("good"), "good"], [count("duplicate"), "duplicate"], [count("slop"), "slop"],
+    [count("salvageable"), "salvageable"], [salvaged.length, "repaired by Tirion"],
+    [resumes.filter(l => /was interrupted/.test(l)).length, "crash resumes"],
+  ];
+  document.getElementById("stats").innerHTML = stats.map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+  const kinds = ["all", "good", "duplicate", "slop", "salvageable", "needs_human", "misses"];
+  document.getElementById("filters").innerHTML = kinds.map(k =>
+    `<button class="${k === filter ? "on" : ""}" data-k="${k}">${k.replace("_", " ")}</button>`).join("");
+  document.querySelectorAll("#filters button").forEach(b => b.onclick = () => { filter = b.dataset.k; render(log); });
+
+  const shown = verdicts.filter(v => filter === "all" || (filter === "misses" ? miss.has(v.pr) : v.verdict === filter));
+  document.getElementById("grid").innerHTML = shown.map(v => {
+    const ev = (v.evidence || []).filter(e => !/could not read SonarQube issues/.test(e));
+    ev.sort((a, b) => /^tests passed|^tests failed/.test(a) - /^tests passed|^tests failed/.test(b));
+    const m = miss.get(v.pr);
+    return `<div class="card" style="--c:${COLORS[v.verdict] || "var(--muted)"}" onclick="this.classList.toggle('open')">
+      <div class="top"><span class="pr"><a href="${REPO}/pull/${v.pr}" target="_blank" onclick="event.stopPropagation()">PR #${v.pr}</a>${m ? `<span class="miss" title="answer key: ${esc(m.expected)}">miss</span>` : ""}</span>
+      <span class="tag">${esc(v.verdict.replace("_", " "))}</span></div>
+      <div class="ev"><ul>${ev.map(e => `<li>${esc(e)}</li>`).join("")}</ul></div></div>`;
+  }).join("") || `<div class="ev">Nothing here.</div>`;
+
+  document.getElementById("salv").innerHTML = salvaged.map(v => {
+    const line = (v.evidence || []).find(e => /salvaged by Tirion/.test(e)) || "";
+    const files = (line.match(/\(([^()]*\.(?:js|ts)[^()]*)\); tests pass/) || [])[1] || "";
+    return `<a href="${REPO}/tree/${esc(v.salvageBranch)}" target="_blank">PR #${v.pr} → ${esc(v.salvageBranch)}<small>${esc(files)} · tests pass · SonarQube passed</small></a>`;
+  }).join("") || `<div class="ev">No repairs tonight.</div>`;
+
+  document.getElementById("resumes").innerHTML = resumes.map(l => `<div class="hl">${esc(l.slice(11, 19))} ${esc(l.slice(25))}</div>`).join("") || "None.";
+  document.getElementById("log").innerHTML = lines.slice(-80).map(l => {
+    const s = esc(l.slice(11, 19) + " " + l.slice(25));
+    return /resum|interrupted|salvaged|score/.test(l) ? `<div class="hl">${s}</div>` : `<div>${s}</div>`;
+  }).join("");
+}
+load();
+</script>
+</body>
+</html>
