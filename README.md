@@ -1,5 +1,13 @@
 # Slop Desk
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Sumit884-byte_SlopDesk&metric=alert_status)](https://sonarcloud.io/project/overview?id=Sumit884-byte_SlopDesk)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Sumit884-byte_SlopDesk&metric=coverage)](https://sonarcloud.io/project/overview?id=Sumit884-byte_SlopDesk)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+> **A night shift of agents that triages AI-written pull requests while you sleep.**
+> Omega runs the agents, SonarQube Cloud gates every verdict, and Tirion repairs the PRs
+> that are one fix away. In the morning you get a sorted inbox and an honest report.
+
 Night Shift hackathon project (WeMakeDevs, Sonar, Future AGI). Overnight agents triage incoming
 pull requests for a repo, so the maintainer wakes up to a sorted inbox instead of a pile of
 AI-written PRs.
@@ -20,6 +28,37 @@ Built with **Tirion** (Sonar's coding agent), run on **Omega** (Future AGI), gat
 - Two real resumes after the process was killed: PR #12 after `dedup`, PR #39 after `cheatCheck`.
 - What fell short: the unattended run was far shorter than the 6 hours the hackathon asks for
   (the final run log covers about 26 minutes), because setup took most of the night.
+
+## At a glance
+
+| | |
+| :--- | :--- |
+| PRs triaged in the live run | 40, replayed onto [calc-kit](https://github.com/Sumit884-byte/calc-kit) |
+| Verdicts that match the answer key | **39 / 40** (97.5%) |
+| Near-miss PRs repaired by Tirion | **4 / 4**, each re-tested and passed SonarQube |
+| Real crash resumes (kill -9) | **2**, no step repeated, one verdict per PR |
+| Tests | 166 `node:test` tests, typecheck clean |
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env            # set GITHUB_TOKEN, GITHUB_REPO, SONAR_TOKEN, SONAR_PROJECT_KEY
+npm run replay -- --once        # open the next fixture PR on your fork (or let it run every 10 min)
+npm start -- --hours 6          # the night shift: one Omega workflow per PR, checkpointed
+npm run pull-the-plug           # kill -9 mid-PR, restart, check it resumes without repeating a step
+npm run score                   # compare verdicts/ with fixtures/answer-key.json
+```
+
+Full setup (SonarQube Cloud projects, the fork, Tirion) is in [Setup](#setup).
+
+## Team
+
+| Who | Did |
+| :--- | :--- |
+| [Soma1111111](https://github.com/Soma1111111) | Person 3, SonarQube: verifier, reporter, SonarQube client, 40 fixture PRs with answer key, replay and score ([#1](https://github.com/Sumit884-byte/SlopDesk/pull/1)) |
+| [srushtikaware](https://github.com/srushtikaware) | Windows fix for how the Tirion agents run git ([#3](https://github.com/Sumit884-byte/SlopDesk/pull/3)) |
+| [Sumit884-byte](https://github.com/Sumit884-byte) | Person 2, Tirion: salvager, cheatCheck, issueMatch ([#2](https://github.com/Sumit884-byte/SlopDesk/pull/2)); Person 1, Omega: intake, dedup, ledger, workflow, pull-the-plug ([#4](https://github.com/Sumit884-byte/SlopDesk/pull/4)); setup and the live run |
 
 ## What it catches
 
