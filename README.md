@@ -455,7 +455,8 @@ Good morning. Slop Desk triaged 8 pull requests while you were asleep.
 ## Submission checklist (Wed, Dec 23, 11:59 PM IST)
 
 - [x] Public GitHub repo with a README that explains what the agents do and how to run them
-- [x] SonarQube Cloud project link
+- [x] SonarQube Cloud project link, quality gate on `main`. `src/index.ts` (the CLI entry, run end to end
+      by `tests/pullThePlug.test.ts` in a child process) is left out of the coverage figure only.
 - [ ] Run log of at least 6 hours: not met, the live run covers about 26 minutes (see above)
 - [x] Pull-the-plug test: two real resumes in the live run, shown in the demo video
 - [x] Demo video, 3 minutes or less
