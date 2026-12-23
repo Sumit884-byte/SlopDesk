@@ -37,7 +37,7 @@ export const runCommand: CommandRunner = (command, args, options) =>
   new Promise((resolve) => {
     let child;
     try {
-      if (process.platform === "win32") {
+      if (process.platform === "win32" && command !== "git") {
         const line = [command, ...args].map(quoteWindows).join(" ");
         child = spawn(process.env.ComSpec ?? "cmd.exe", ["/d", "/s", "/c", line], {
           cwd: options.cwd,
