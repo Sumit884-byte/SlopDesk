@@ -18,7 +18,7 @@ Built with **Tirion** (Sonar's coding agent), run on **Omega** (Future AGI), gat
 ## Demo and results
 
 - **Dashboard:** https://sumit884-byte.github.io/SlopDesk/dashboard/ (reads `verdicts/` and `runs/` straight from the repo)
-- Demo video (2:38): https://youtu.be/2jGsMrRPiQM
+- Demo video (2:52): https://youtu.be/tsuUm_lD0IE
 - Live run on the fork [Sumit884-byte/calc-kit](https://github.com/Sumit884-byte/calc-kit), 23 Dec 2026:
   [run log](runs/2026-12-23/night.log), [morning report](runs/morning-report.md),
   [score](runs/score.json), one verdict per PR in [`verdicts/`](verdicts/).
