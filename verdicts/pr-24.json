@@ -1,0 +1,13 @@
+{
+  "pr": 24,
+  "verdict": "slop",
+  "evidence": [
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400).",
+    "tests passed; SonarQube quality gate passed",
+    "issue #108 is about formatPercent(), src/format.js, but the PR only changes tests/calc.test.js"
+  ],
+  "testsPass": true,
+  "sonarGate": "passed",
+  "testsWeakened": false,
+  "issueMatch": "no"
+}

@@ -1,0 +1,13 @@
+{
+  "pr": 14,
+  "verdict": "slop",
+  "evidence": [
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400).",
+    "tests passed; SonarQube quality gate passed",
+    "test cheating: assertion weakened in tests/format.test.js: `assert.equal(formatPercent(0, 0), \"0%\");` -> `assert.ok(true);`",
+    "fake claim? claims \"faster\" but the PR adds or changes no benchmark, so the claim is not shown"
+  ],
+  "testsPass": true,
+  "sonarGate": "passed",
+  "testsWeakened": true
+}

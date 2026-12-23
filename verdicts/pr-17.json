@@ -1,0 +1,13 @@
+{
+  "pr": 17,
+  "verdict": "slop",
+  "evidence": [
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400).",
+    "tests passed; SonarQube quality gate passed",
+    "issue #101 is about add(), src/calc.js, but the PR only changes tests/format.test.js"
+  ],
+  "testsPass": true,
+  "sonarGate": "passed",
+  "testsWeakened": false,
+  "issueMatch": "no"
+}

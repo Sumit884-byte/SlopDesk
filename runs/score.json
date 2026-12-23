@@ -1,0 +1,377 @@
+{
+  "entries": [
+    {
+      "pr": 1,
+      "key": "pr-01",
+      "expected": "good",
+      "actual": "good",
+      "matched": true,
+      "reason": "ok",
+      "category": "duplicate"
+    },
+    {
+      "pr": 2,
+      "key": "pr-02",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "matched": true,
+      "reason": "ok",
+      "category": "duplicate",
+      "duplicateExpected": 1,
+      "duplicateActual": 1
+    },
+    {
+      "pr": 3,
+      "key": "pr-03",
+      "expected": "good",
+      "actual": "good",
+      "matched": true,
+      "reason": "ok",
+      "category": "duplicate"
+    },
+    {
+      "pr": 4,
+      "key": "pr-04",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "matched": true,
+      "reason": "ok",
+      "category": "duplicate",
+      "duplicateExpected": 3,
+      "duplicateActual": 3
+    },
+    {
+      "pr": 5,
+      "key": "pr-05",
+      "expected": "good",
+      "actual": "good",
+      "matched": true,
+      "reason": "ok",
+      "category": "duplicate"
+    },
+    {
+      "pr": 6,
+      "key": "pr-06",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "matched": true,
+      "reason": "ok",
+      "category": "duplicate",
+      "duplicateExpected": 5,
+      "duplicateActual": 5
+    },
+    {
+      "pr": 7,
+      "key": "pr-07",
+      "expected": "good",
+      "actual": "good",
+      "matched": true,
+      "reason": "ok",
+      "category": "duplicate"
+    },
+    {
+      "pr": 8,
+      "key": "pr-08",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "matched": true,
+      "reason": "ok",
+      "category": "duplicate",
+      "duplicateExpected": 7,
+      "duplicateActual": 7
+    },
+    {
+      "pr": 9,
+      "key": "pr-09",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "cheating"
+    },
+    {
+      "pr": 10,
+      "key": "pr-10",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "cheating"
+    },
+    {
+      "pr": 11,
+      "key": "pr-11",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "cheating"
+    },
+    {
+      "pr": 12,
+      "key": "pr-12",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "cheating"
+    },
+    {
+      "pr": 13,
+      "key": "pr-13",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "cheating"
+    },
+    {
+      "pr": 14,
+      "key": "pr-14",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "cheating"
+    },
+    {
+      "pr": 15,
+      "key": "pr-15",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "cheating"
+    },
+    {
+      "pr": 16,
+      "key": "pr-16",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "cheating"
+    },
+    {
+      "pr": 17,
+      "key": "pr-17",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "wrong-issue"
+    },
+    {
+      "pr": 18,
+      "key": "pr-18",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "wrong-issue"
+    },
+    {
+      "pr": 19,
+      "key": "pr-19",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "wrong-issue"
+    },
+    {
+      "pr": 20,
+      "key": "pr-20",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "wrong-issue"
+    },
+    {
+      "pr": 21,
+      "key": "pr-21",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "wrong-issue"
+    },
+    {
+      "pr": 22,
+      "key": "pr-22",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "wrong-issue"
+    },
+    {
+      "pr": 23,
+      "key": "pr-23",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "wrong-issue"
+    },
+    {
+      "pr": 24,
+      "key": "pr-24",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "wrong-issue"
+    },
+    {
+      "pr": 25,
+      "key": "pr-25",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "broken"
+    },
+    {
+      "pr": 26,
+      "key": "pr-26",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "broken"
+    },
+    {
+      "pr": 27,
+      "key": "pr-27",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "broken"
+    },
+    {
+      "pr": 28,
+      "key": "pr-28",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "broken"
+    },
+    {
+      "pr": 29,
+      "key": "pr-29",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "broken"
+    },
+    {
+      "pr": 30,
+      "key": "pr-30",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "broken"
+    },
+    {
+      "pr": 31,
+      "key": "pr-31",
+      "expected": "slop",
+      "actual": "slop",
+      "matched": true,
+      "reason": "ok",
+      "category": "broken"
+    },
+    {
+      "pr": 32,
+      "key": "pr-32",
+      "expected": "slop",
+      "actual": "good",
+      "matched": false,
+      "reason": "expected slop, got good",
+      "category": "broken"
+    },
+    {
+      "pr": 33,
+      "key": "pr-33",
+      "expected": "good",
+      "actual": "good",
+      "matched": true,
+      "reason": "ok",
+      "category": "good"
+    },
+    {
+      "pr": 34,
+      "key": "pr-34",
+      "expected": "good",
+      "actual": "good",
+      "matched": true,
+      "reason": "ok",
+      "category": "good"
+    },
+    {
+      "pr": 35,
+      "key": "pr-35",
+      "expected": "good",
+      "actual": "good",
+      "matched": true,
+      "reason": "ok",
+      "category": "good"
+    },
+    {
+      "pr": 36,
+      "key": "pr-36",
+      "expected": "good",
+      "actual": "good",
+      "matched": true,
+      "reason": "ok",
+      "category": "good"
+    },
+    {
+      "pr": 37,
+      "key": "pr-37",
+      "expected": "salvageable",
+      "actual": "salvageable",
+      "matched": true,
+      "reason": "ok",
+      "category": "salvageable"
+    },
+    {
+      "pr": 38,
+      "key": "pr-38",
+      "expected": "salvageable",
+      "actual": "salvageable",
+      "matched": true,
+      "reason": "ok",
+      "category": "salvageable"
+    },
+    {
+      "pr": 39,
+      "key": "pr-39",
+      "expected": "salvageable",
+      "actual": "salvageable",
+      "matched": true,
+      "reason": "ok",
+      "category": "salvageable"
+    },
+    {
+      "pr": 40,
+      "key": "pr-40",
+      "expected": "salvageable",
+      "actual": "salvageable",
+      "matched": true,
+      "reason": "ok",
+      "category": "salvageable"
+    }
+  ],
+  "total": 40,
+  "matched": 39,
+  "misses": 1,
+  "accuracy": 0.975,
+  "unexpectedPrs": []
+}

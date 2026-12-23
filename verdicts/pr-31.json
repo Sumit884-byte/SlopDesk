@@ -1,0 +1,11 @@
+{
+  "pr": 31,
+  "verdict": "slop",
+  "evidence": [
+    "SonarQube quality gate failed: new_maintainability_rating is 2, gate needs GT 1",
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400)."
+  ],
+  "testsPass": true,
+  "sonarGate": "failed",
+  "testsWeakened": false
+}

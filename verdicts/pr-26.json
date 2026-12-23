@@ -1,0 +1,10 @@
+{
+  "pr": 26,
+  "verdict": "slop",
+  "evidence": [
+    "tests failed (exit 1: SyntaxError: Unexpected token 'export')",
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400)."
+  ],
+  "testsPass": false,
+  "testsWeakened": false
+}

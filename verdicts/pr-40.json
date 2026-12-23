@@ -1,0 +1,14 @@
+{
+  "pr": 40,
+  "verdict": "salvageable",
+  "evidence": [
+    "tests failed (exit 1: ✖ average rounds to two decimals (0.553584ms))",
+    "issue #116 is about average(), src/calc.js; the PR changes average()",
+    "salvaged by Tirion on salvage/pr-40: Corrected the expected value for `[1, 1, 2]` average (which is 1.333... rounding to 1.33, not 1.34) in `tests/calc.test.js`, passing all tests. (tests/calc.test.js); tests pass; SonarQube quality gate passed"
+  ],
+  "testsPass": true,
+  "testsWeakened": false,
+  "issueMatch": "yes",
+  "sonarGate": "passed",
+  "salvageBranch": "salvage/pr-40"
+}

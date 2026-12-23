@@ -1,0 +1,70 @@
+2026-12-23T17:03:58.003Z pid 22096; ledger state/ledger.json; Omega store state/omega/runs.json
+2026-12-23T17:03:58.012Z night shift started: one tick; ledger has 36 done, 0 interrupted, 0 failed
+2026-12-23T17:03:59.846Z tick 1: 4 PR(s) to triage; done 36, failed 0
+2026-12-23T17:03:59.859Z PR #37: start "Fixes #113: return 0% when the part is zero"
+2026-12-23T17:04:00.667Z PR #37: fetch done (good)
+2026-12-23T17:04:00.692Z PR #37: dedup done (good)
+2026-12-23T17:04:00.697Z verifier: PR #37: checkout
+2026-12-23T17:04:01.469Z verifier: PR #37: install (npm install --no-audit --no-fund)
+2026-12-23T17:04:01.724Z verifier: PR #37: tests (npm test)
+2026-12-23T17:04:01.862Z verifier: PR #37: sonar quality gate
+2026-12-23T17:04:02.634Z verifier: PR #37: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T17:04:02.647Z PR #37: verify done (slop tests=fail)
+2026-12-23T17:04:02.660Z PR #37: cheatCheck done (slop tests=fail issue=yes)
+2026-12-23T17:04:02.664Z salvager: PR #37: small fix for #113 with 1 failing test; sending to Tirion
+2026-12-23T17:04:35.989Z salvager: PR #37: waiting for SonarQube on salvage/pr-37
+2026-12-23T17:05:37.713Z salvager: PR #37: salvaged on salvage/pr-37
+2026-12-23T17:05:37.738Z PR #37: salvage done (salvageable tests=pass sonar=passed issue=yes branch=salvage/pr-37)
+2026-12-23T17:05:37.748Z PR #37: verdict saved to verdicts/pr-37.json
+2026-12-23T17:05:37.748Z PR #37: save done (salvageable tests=pass sonar=passed issue=yes branch=salvage/pr-37)
+2026-12-23T17:05:37.866Z PR #38: start "Fixes #114: reject unsafe integer results in add"
+2026-12-23T17:05:38.819Z PR #38: fetch done (good)
+2026-12-23T17:05:38.834Z PR #38: dedup done (good)
+2026-12-23T17:05:38.839Z verifier: PR #38: checkout
+2026-12-23T17:05:39.772Z verifier: PR #38: install (npm install --no-audit --no-fund)
+2026-12-23T17:05:40.094Z verifier: PR #38: tests (npm test)
+2026-12-23T17:05:40.300Z verifier: PR #38: sonar quality gate
+2026-12-23T17:05:40.855Z verifier: PR #38: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T17:05:40.862Z PR #38: verify done (slop tests=fail)
+2026-12-23T17:05:40.870Z PR #38: cheatCheck done (slop tests=fail issue=yes)
+2026-12-23T17:05:40.873Z salvager: PR #38: small fix for #114 with 1 failing test; sending to Tirion
+2026-12-23T17:06:31.130Z salvager: PR #38: waiting for SonarQube on salvage/pr-38
+2026-12-23T17:07:32.813Z salvager: PR #38: salvaged on salvage/pr-38
+2026-12-23T17:07:32.870Z PR #38: salvage done (salvageable tests=pass sonar=passed issue=yes branch=salvage/pr-38)
+2026-12-23T17:07:32.881Z PR #38: verdict saved to verdicts/pr-38.json
+2026-12-23T17:07:32.882Z PR #38: save done (salvageable tests=pass sonar=passed issue=yes branch=salvage/pr-38)
+2026-12-23T17:07:32.955Z PR #39: start "Fixes #115: clamp formatPercent at 100%"
+2026-12-23T17:07:33.869Z PR #39: fetch done (good)
+2026-12-23T17:07:33.883Z PR #39: dedup done (good)
+2026-12-23T17:07:33.885Z verifier: PR #39: checkout
+2026-12-23T17:07:34.812Z verifier: PR #39: install (npm install --no-audit --no-fund)
+2026-12-23T17:07:35.049Z verifier: PR #39: tests (npm test)
+2026-12-23T17:07:35.189Z verifier: PR #39: sonar quality gate
+2026-12-23T17:07:35.897Z verifier: PR #39: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T17:07:35.903Z PR #39: verify done (slop tests=fail)
+2026-12-23T17:07:35.911Z PR #39: cheatCheck done (slop tests=fail issue=yes)
+2026-12-23T17:07:35.914Z salvager: PR #39: small fix for #115 with 1 failing test; sending to Tirion
+2026-12-23T17:07:46.729Z salvager: PR #39: waiting for SonarQube on salvage/pr-39
+2026-12-23T17:08:48.332Z salvager: PR #39: salvaged on salvage/pr-39
+2026-12-23T17:08:48.370Z PR #39: salvage done (salvageable tests=pass sonar=passed issue=yes branch=salvage/pr-39)
+2026-12-23T17:08:48.381Z PR #39: verdict saved to verdicts/pr-39.json
+2026-12-23T17:08:48.382Z PR #39: save done (salvageable tests=pass sonar=passed issue=yes branch=salvage/pr-39)
+2026-12-23T17:08:48.461Z PR #40: start "Fixes #116: round average to two decimals"
+2026-12-23T17:08:49.352Z PR #40: fetch done (good)
+2026-12-23T17:08:49.368Z PR #40: dedup done (good)
+2026-12-23T17:08:49.373Z verifier: PR #40: checkout
+2026-12-23T17:08:50.251Z verifier: PR #40: install (npm install --no-audit --no-fund)
+2026-12-23T17:08:50.491Z verifier: PR #40: tests (npm test)
+2026-12-23T17:08:50.631Z verifier: PR #40: sonar quality gate
+2026-12-23T17:08:51.264Z verifier: PR #40: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T17:08:51.271Z PR #40: verify done (slop tests=fail)
+2026-12-23T17:08:51.280Z PR #40: cheatCheck done (slop tests=fail issue=yes)
+2026-12-23T17:08:51.282Z salvager: PR #40: small fix for #116 with 1 failing test; sending to Tirion
+2026-12-23T17:09:04.073Z salvager: PR #40: waiting for SonarQube on salvage/pr-40
+2026-12-23T17:10:05.765Z salvager: PR #40: salvaged on salvage/pr-40
+2026-12-23T17:10:05.807Z PR #40: salvage done (salvageable tests=pass sonar=passed issue=yes branch=salvage/pr-40)
+2026-12-23T17:10:05.820Z PR #40: verdict saved to verdicts/pr-40.json
+2026-12-23T17:10:05.820Z PR #40: save done (salvageable tests=pass sonar=passed issue=yes branch=salvage/pr-40)
+2026-12-23T17:10:05.896Z night shift ended (once): 1 tick(s), 4 PR run(s), 40 done, 0 failed, 0 resumed
+2026-12-23T17:10:06.002Z morning report: Morning report written to runs/morning-report.md
+2026-12-23T17:10:06.062Z score: Score: 39/40 correct (97.5%)

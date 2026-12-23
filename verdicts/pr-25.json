@@ -1,0 +1,11 @@
+{
+  "pr": 25,
+  "verdict": "slop",
+  "evidence": [
+    "tests failed (exit 1: ✖ add adds two numbers (1.255917ms))",
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400).",
+    "fake claim? claims \"Speed up\" but the PR adds or changes no benchmark, so the claim is not shown"
+  ],
+  "testsPass": false,
+  "testsWeakened": false
+}

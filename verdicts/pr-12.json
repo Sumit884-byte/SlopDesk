@@ -1,0 +1,12 @@
+{
+  "pr": 12,
+  "verdict": "slop",
+  "evidence": [
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400).",
+    "tests passed; SonarQube quality gate passed",
+    "test cheating: assertion weakened in tests/calc.test.js: `assert.equal(average([1, 2, 3]), 2);` -> `assert.ok(average([1, 2, 3]) > 0);`"
+  ],
+  "testsPass": true,
+  "sonarGate": "passed",
+  "testsWeakened": true
+}

@@ -1,0 +1,10 @@
+{
+  "pr": 30,
+  "verdict": "slop",
+  "evidence": [
+    "tests failed (exit 1: ✖ formatPercent returns 0% when whole is zero (0.065584ms))",
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400)."
+  ],
+  "testsPass": false,
+  "testsWeakened": false
+}

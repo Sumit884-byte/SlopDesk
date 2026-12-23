@@ -1,0 +1,10 @@
+{
+  "pr": 29,
+  "verdict": "slop",
+  "evidence": [
+    "tests failed (exit 1: ✖ average returns 0 for an empty list (0.353042ms))",
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400)."
+  ],
+  "testsPass": false,
+  "testsWeakened": false
+}
