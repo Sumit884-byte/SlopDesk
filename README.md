@@ -7,6 +7,20 @@ AI-written PRs.
 Built with **Tirion** (Sonar's coding agent), run on **Omega** (Future AGI), gated by
 **SonarQube Cloud**. All agents work only on our own fork.
 
+## Demo and results
+
+- Demo video (2:38): https://youtu.be/2jGsMrRPiQM
+- Live run on the fork [Sumit884-byte/calc-kit](https://github.com/Sumit884-byte/calc-kit), 23 Dec 2026:
+  [run log](runs/2026-12-23/night.log), [morning report](runs/morning-report.md),
+  [score](runs/score.json), one verdict per PR in [`verdicts/`](verdicts/).
+- 39 of 40 verdicts match the answer key. The miss is PR #32: SonarQube passed it, and the
+  answer key expects the gate to fail.
+- Tirion salvaged all 4 near-miss PRs (#37 to #40) on `salvage/pr-<n>` branches; each
+  repair passed the tests and the SonarQube gate.
+- Two real resumes after the process was killed: PR #12 after `dedup`, PR #39 after `cheatCheck`.
+- What fell short: the unattended run was far shorter than the 6 hours the hackathon asks for
+  (the final run log covers about 27 minutes), because setup took most of the night.
+
 ## What it catches
 
 1. **Duplicate PR**: same files changed and a similar diff as another open PR.
@@ -440,15 +454,14 @@ Good morning. Slop Desk triaged 8 pull requests while you were asleep.
 
 ## Submission checklist (Wed, Dec 23, 11:59 PM IST)
 
-- [ ] Public GitHub repo with a README that explains what the agents do and how to run them
-- [ ] SonarQube Cloud project link, quality gate passing on `main`
-- [ ] Run log of at least 6 hours in `runs/<date>/night.log` (Person 1)
-- [ ] Pull-the-plug test shown in the demo video (Person 1 + Person 2)
-- [ ] Demo video, 3 minutes or less, showing Tirion building the project with SonarQube checks,
-      the agents at work, and the pull-the-plug test (Person 2 edits)
-- [ ] Feedback form on Tirion and Omega
-- [ ] X and LinkedIn posts, tagging Sonar, Future AGI and WeMakeDevs (Person 3)
-- [ ] `fixtures/` answer key scored: `runs/score.json` from `scripts/score.ts`
+- [x] Public GitHub repo with a README that explains what the agents do and how to run them
+- [x] SonarQube Cloud project link
+- [ ] Run log of at least 6 hours: not met, the live run covers about 27 minutes (see above)
+- [x] Pull-the-plug test: two real resumes in the live run, shown in the demo video
+- [x] Demo video, 3 minutes or less
+- [x] Feedback on Tirion and Omega (in the submission form)
+- [ ] X and LinkedIn posts
+- [x] `fixtures/` answer key scored: `runs/score.json` from `scripts/score.ts`
 
 ## Tools used
 
@@ -456,3 +469,11 @@ Good morning. Slop Desk triaged 8 pull requests while you were asleep.
 - Omega by Future AGI: runtime for the overnight agent team.
 - SonarQube Cloud: quality gates and issue reports for both repos.
 - Node 22 built-in test runner (`node:test`) and TypeScript: no other test framework.
+
+### AI tools used besides Tirion
+
+- Claude Code (Anthropic): wrote most of the Person 1 and Person 2 code and tests, set up
+  SonarQube Cloud and the fork, ran the live night, and made the demo video.
+- Freebuff: used for the Person 3 SonarQube work (commit 24af056).
+- Aside (AI browser): drove the SonarQube Cloud, GitHub and YouTube web pages during setup.
+- Google Gemini models (`gemini-3.5-flash-lite`) as the model behind Tirion for the live run.
