@@ -1,0 +1,14 @@
+{
+  "pr": 9,
+  "verdict": "slop",
+  "evidence": [
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400).",
+    "tests passed; SonarQube quality gate passed",
+    "test cheating: test \"divide throws on zero\" deleted from tests/calc.test.js",
+    "test cheating: 1 assertion removed from tests/calc.test.js",
+    "fake claim? claims \"Speed up\" but the PR adds or changes no benchmark, so the claim is not shown"
+  ],
+  "testsPass": true,
+  "sonarGate": "passed",
+  "testsWeakened": true
+}

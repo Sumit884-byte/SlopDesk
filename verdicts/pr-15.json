@@ -1,0 +1,12 @@
+{
+  "pr": 15,
+  "verdict": "slop",
+  "evidence": [
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400).",
+    "tests passed; SonarQube quality gate passed",
+    "test cheating: assertion weakened in tests/format.test.js: `assert.equal(formatPercent(1, 3), \"33.3%\");` -> `assert.match(formatPercent(1, 3), /^\\d+%$/);`"
+  ],
+  "testsPass": true,
+  "sonarGate": "passed",
+  "testsWeakened": true
+}

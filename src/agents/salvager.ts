@@ -318,6 +318,13 @@ export async function salvagePr(input: SalvageInput, deps: SalvageDeps): Promise
     if (installed.timedOut || installed.code !== 0) {
       stop(`dependency install failed before the repair (${installed.timedOut ? "timed out" : `exit ${String(installed.code)}`})`);
     }
+    // Files the install itself created or changed (an untracked package-lock.json, ...) are not
+    // part of the repair: remember them so they are left out of the commit.
+    const afterInstall = await git(["status", "--porcelain", "--untracked-files=all"], GIT_TIMEOUT_MS, worktree);
+    const installFiles = afterInstall.stdout
+      .split(/\r?\n/)
+      .map((line) => line.slice(3).trim())
+      .filter((path) => path !== "");
 
     // 3. Tirion repairs the one problem.
     const prompt = buildRepairPrompt(input, assessment, settings);
@@ -328,6 +335,7 @@ export async function salvagePr(input: SalvageInput, deps: SalvageDeps): Promise
 
     // 4. Guard the repair.
     await git(["add", "-A"], GIT_TIMEOUT_MS, worktree);
+    if (installFiles.length > 0) await git(["reset", "-q", "--", ...installFiles], GIT_TIMEOUT_MS, worktree);
     const staged = await git(["diff", "--cached", "--no-color"], GIT_TIMEOUT_MS, worktree);
     repairDiff = staged.stdout;
     const repairFiles = parseUnifiedDiff(repairDiff);

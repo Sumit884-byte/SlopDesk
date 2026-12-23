@@ -170,8 +170,8 @@ const BASE_PACKAGE_JSON = `{
 const BASE_SONAR_PROPERTIES = `# SonarQube Cloud settings for the fork under test (calc-kit).
 # Replace the project key and organization with your real values before you push this to the fork.
 
-sonar.projectKey=your-slug_calc-kit
-sonar.organization=your-sonar-org
+sonar.projectKey=Sumit884-byte_calc-kit
+sonar.organization=sumit884-byte
 sonar.projectName=calc-kit
 
 sonar.sources=src

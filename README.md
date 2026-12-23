@@ -48,21 +48,21 @@ the `verdicts/<pr>.json` files:
 ```
 slop-desk/
 ├── src/
-│   ├── index.ts                  P1  starts the night shift            (pending, Person 1)
-│   ├── workflow.ts               P1  Omega workflow                    (pending, Person 1)
-│   ├── ledger.ts                 P1  checkpoints                       (pending, Person 1)
+│   ├── index.ts                  P1  starts the night shift (6 h loop, resume, report) (done)
+│   ├── workflow.ts               P1  Omega workflow, one thread per PR  (done)
+│   ├── ledger.ts                 P1  checkpoints (state/ledger.json)   (done)
 │   ├── types.ts                  shared Verdict / PrJob / SonarIssue
 │   ├── config.ts                 P3  reads .env                        (done)
 │   ├── agents/
-│   │   ├── intake.ts             P1  (pending, Person 1)
-│   │   ├── dedup.ts              P1  (pending, Person 1)
+│   │   ├── intake.ts             P1  new PRs → PrJob (done)
+│   │   ├── dedup.ts              P1  same files + same changes → duplicate (done)
 │   │   ├── salvager.ts           P2  Tirion repair + guards + SonarQube gate (done)
 │   │   ├── cheatCheck.ts         P2  weakened tests, issueMatch, claims (done)
 │   │   ├── command.ts            P3  command-line parser for the verifier (done)
 │   │   ├── verifier.ts           P3  (done)
 │   │   └── reporter.ts           P3  (done)
 │   ├── tools/
-│   │   ├── github.ts             P1  (pending, Person 1)
+│   │   ├── github.ts             P1  PRs, diffs, issues (+ fixture issues) (done)
 │   │   ├── tirion.ts             P2  headless `tirion --prompt` wrapper (done)
 │   │   ├── issueMatch.ts         P2  PR diff vs code named in the issue (done)
 │   │   ├── diff.ts               P2  unified diff parser (done)
@@ -71,7 +71,7 @@ slop-desk/
 │   ├── replay-prs.ts             P3  opens one fixture PR every 10 min (done)
 │   ├── score.ts                  P3  compares verdicts with the answer key (done)
 │   ├── generate-fixtures.ts      P3  rebuilds fixtures/ from specs    (done)
-│   └── pull-the-plug.sh          P1  (pending, Person 1)
+│   └── pull-the-plug.sh          P1  kill -9 mid-PR, restart, check resume (done)
 ├── fixtures/
 │   ├── base-repo/                P3  files for the fork's main branch (done)
 │   ├── prs/pr-01 .. pr-40/       P3  40 test PRs (done)
@@ -213,7 +213,8 @@ Prerequisites: Node 22.18 or later, npm, git, a GitHub account, a SonarQube Clou
 and Omega installed (see the Night Shift resources page).
 
 1. **Install tools.** Tirion (see https://www.tirioncode.com/docs/), then
-   `npm i -g @future-agi/omega`, `omega setup`, and `npm install` in this repo.
+   `npm i -g @future-agi/omega`, `omega setup`, and `npm install` in this repo (installs
+   `@future-agi/omega-core`, the workflow runtime the night shift uses).
 2. **Create the SonarQube Cloud projects.** Sign up with GitHub (free for public projects) and
    import two public repos:
    - this repo (Slop Desk) → copy its project key into `SONAR_PROJECT_KEY`;
@@ -228,7 +229,8 @@ and Omega installed (see the Night Shift resources page).
 5. **Fill `.env`.** `cp .env.example .env` and set at least `GITHUB_TOKEN`, `GITHUB_REPO`,
    `SONAR_TOKEN`, `SONAR_PROJECT_KEY`.
 6. **Clone the fork for the verifier.** `git clone https://github.com/<owner>/<repo>.git state/repo`
-   (or set `PR_REPO_DIR`).
+   (or set `PR_REPO_DIR`). `npm start` clones it for you when it is missing; for salvage pushes
+   the clone needs push access (your git credential helper or an SSH remote).
 7. **Connect Tirion to SonarQube.** Run `/config vortex` in the Tirion terminal app, sign in and
    pick the Slop Desk project.
 8. **Star Omega** for the bonus draw: https://github.com/future-agi/omega
@@ -241,48 +243,69 @@ npm run typecheck     # tsc --noEmit
 npm run test:coverage # tests + coverage/lcov.info (used by CI)
 ```
 
+The Person 1 tests cover dedup (all 40 fixtures), the ledger (crash/reopen, atomic writes), the
+GitHub client, intake, the Omega workflow (all 40 fixtures through the real workflow score 40/40
+with a fake verifier; retries; resume) and the pull-the-plug script with a real `kill -9`.
+
 The tests cover the SonarQube client (gate mapping, polling, pagination, errors), config parsing,
 the verifier (all verdict paths, checkout/install/timeout/failures, cleanup), the reporter
 (counts, report text, Discord message, verdict files), scoring, replay (GitHub API calls, schedule,
 failures) and the fixtures themselves (40 PRs, scenario mix, answer key consistency).
 
-## Person 1 — Omega (to be completed by Person 1)
+## Person 1 — Omega work (complete)
 
 Owns `src/index.ts`, `src/workflow.ts`, `src/ledger.ts`, `src/agents/intake.ts`,
 `src/agents/dedup.ts`, `src/tools/github.ts`, `scripts/pull-the-plug.sh` and runs both 6-hour runs.
 
-Wiring notes for Person 1:
+### Run the night shift
 
-- Read settings with `loadConfig()` from `src/config.ts`.
-- Create the SonarQube client for the fork under test:
-
-```ts
-const sonar = new SonarClient({
-  token: config.sonarToken,
-  projectKey: config.sonarTargetProjectKey,
-  hostUrl: config.sonarHostUrl,
-  pollMs: config.sonarPollMs,
-  timeoutMs: config.sonarTimeoutMs,
-});
-
-const result = await verifyPr(job, {
-  sonar,
-  settings: {
-    repoDir: config.prRepoDir,
-    workRoot: config.workDir,
-    installCommand: config.installCommand,
-    testCommand: config.testCommand,
-    commandTimeoutMs: config.commandTimeoutMs,
-    sonarTimeoutMs: config.sonarTimeoutMs,
-  },
-  log: (line) => appendNightLog(line),
-});
+```bash
+npm start                       # 6 hours, a tick every 5 minutes, then report + score
+npm start -- --once             # one tick: triage what is open now, then stop
+npm start -- --dry-run          # salvager does not push (SALVAGE_PUSH=false)
+npm start -- --hours 6 --every 5 --no-report
 ```
 
-- Merge `toVerdict(result)` into the PR's verdict (keep evidence from the other agents) and save
-  `verdicts/pr-<nn>.json`.
-- Write night failures (for example "PR #31 benchmark timed out") to a notes file and pass it to
-  the reporter (`--notes`), so "What went wrong" is honest.
+Each tick, **intake** lists the open PRs on the fork (oldest first; skips PRs already done,
+drafts, other base branches and our own `salvage/*` branches) and every new PR runs through the
+**Omega workflow** in `src/workflow.ts`:
+
+```
+fetch ──► dedup ──► verify (P3) ──► cheatCheck (P2) ──► salvage (P2) ──► save
+```
+
+- `fetch` reads the PR diff and the linked issue. The replay opens PRs that say "Fixes #101" but
+  GitHub cannot create issue #101 on the fork, so the issue text comes from
+  `fixtures/prs/*/meta.json` when GitHub does not have it.
+- `dedup` compares changed files (Jaccard ≥ 0.8) and 3-token shingles of the changed lines
+  (Jaccard ≥ 0.55) with every earlier PR. On the fixtures it finds exactly #2→#1, #4→#3, #6→#5,
+  #8→#7 (real pairs score 0.64–0.89, the closest unrelated pair 0.44).
+- `save` writes `verdicts/pr-NN.json`.
+
+Output: `runs/<date>/night.log` (every step of every PR), `runs/<date>/notes.txt` (failures, passed
+to the reporter as `--notes`), `runs/morning-report.md` and `runs/score.json` at the end.
+
+Ctrl-C (SIGTERM) finishes the PR in progress and stops; a second Ctrl-C stops at once. A PR whose
+run fails is retried on the next tick; after 3 failed attempts it gets a `needs_human` verdict.
+
+### Checkpoints and the pull-the-plug test
+
+Every PR is its own Omega thread (`pr-<n>`) whose checkpoints are saved to
+`state/omega/runs.json` (`FileWorkflowRunStore`, `durability: "sync"`). `state/ledger.json` keeps a
+readable view: status, finished steps, verdict and dedup fingerprint per PR, written atomically
+(temp file + rename). After a crash, the next start resumes the interrupted PRs first: Omega
+continues the thread from its last checkpoint, so finished steps are not run again; the step that
+was cut off runs again (all steps are idempotent).
+
+```bash
+npm run pull-the-plug                                  # against the real fork
+KILL_AFTER_STEP=verify npm run pull-the-plug           # kill later in the pipeline
+```
+
+The script starts `npm start -- --once`, waits until a PR has finished `dedup` but is not saved,
+kills the process with `kill -9`, prints the ledger entry, starts again and checks: the PR resumed
+after the right step, no finished step ran twice, exactly one verdict was written.
+`tests/pullThePlug.test.ts` runs the same script offline (fixture diffs, fake verifier).
 
 ## Person 2 — Tirion work (complete)
 

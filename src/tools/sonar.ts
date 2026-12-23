@@ -208,6 +208,9 @@ export class SonarClient implements SonarReader {
 
     while (issues.length < max && page <= MAX_ISSUE_PAGES) {
       const params = this.targetParams(target);
+      // /api/issues/search takes componentKeys; projectKey is only valid for the quality gate API.
+      params.delete("projectKey");
+      params.set("componentKeys", this.projectKey);
       params.set("resolved", "false");
       params.set("ps", String(ISSUE_PAGE_SIZE));
       params.set("p", String(page));

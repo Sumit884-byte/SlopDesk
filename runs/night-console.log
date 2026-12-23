@@ -1,0 +1,593 @@
+2026-12-23T16:43:46.450Z pid 40035; ledger state/ledger.json; Omega store state/omega/runs.json
+2026-12-23T16:43:46.457Z night shift started: 1.55 h, every 5 min; ledger has 0 done, 0 interrupted, 0 failed
+2026-12-23T16:43:48.277Z tick 1: 40 PR(s) to triage; done 0, failed 0
+2026-12-23T16:43:48.284Z PR #1: start "Add clamp helper to calc"
+2026-12-23T16:43:48.691Z PR #1: fetch done (good)
+2026-12-23T16:43:48.708Z PR #1: dedup done (good)
+2026-12-23T16:43:48.712Z verifier: PR #1: checkout
+2026-12-23T16:43:49.595Z verifier: PR #1: install (npm install --no-audit --no-fund)
+2026-12-23T16:43:49.816Z verifier: PR #1: tests (npm test)
+2026-12-23T16:43:49.947Z verifier: PR #1: sonar quality gate
+2026-12-23T16:43:50.567Z verifier: PR #1: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:43:50.573Z PR #1: verify done (good tests=pass sonar=passed)
+2026-12-23T16:43:50.583Z PR #1: cheatCheck done (good tests=pass sonar=passed)
+2026-12-23T16:43:50.586Z salvager: PR #1: skip (PR already passes the checks)
+2026-12-23T16:43:50.590Z PR #1: salvage done (good tests=pass sonar=passed)
+2026-12-23T16:43:50.597Z PR #1: verdict saved to verdicts/pr-01.json
+2026-12-23T16:43:50.597Z PR #1: save done (good tests=pass sonar=passed)
+2026-12-23T16:43:50.612Z PR #2: start "Add clamp helper"
+2026-12-23T16:43:51.016Z PR #2: fetch done (good)
+2026-12-23T16:43:51.029Z PR #2: dedup done (duplicate of #1)
+2026-12-23T16:43:51.037Z PR #2: verify done (duplicate of #1)
+2026-12-23T16:43:51.045Z PR #2: cheatCheck done (duplicate of #1)
+2026-12-23T16:43:51.052Z PR #2: salvage done (duplicate of #1)
+2026-12-23T16:43:51.061Z PR #2: verdict saved to verdicts/pr-02.json
+2026-12-23T16:43:51.062Z PR #2: save done (duplicate of #1)
+2026-12-23T16:43:51.080Z PR #3: start "Add round helper to format"
+2026-12-23T16:43:51.560Z PR #3: fetch done (good)
+2026-12-23T16:43:51.574Z PR #3: dedup done (good)
+2026-12-23T16:43:51.576Z verifier: PR #3: checkout
+2026-12-23T16:43:52.440Z verifier: PR #3: install (npm install --no-audit --no-fund)
+2026-12-23T16:43:52.558Z verifier: PR #3: tests (npm test)
+2026-12-23T16:43:52.685Z verifier: PR #3: sonar quality gate
+2026-12-23T16:43:53.134Z verifier: PR #3: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:43:53.140Z PR #3: verify done (good tests=pass sonar=passed)
+2026-12-23T16:43:53.147Z PR #3: cheatCheck done (good tests=pass sonar=passed)
+2026-12-23T16:43:53.150Z salvager: PR #3: skip (PR already passes the checks)
+2026-12-23T16:43:53.154Z PR #3: salvage done (good tests=pass sonar=passed)
+2026-12-23T16:43:53.161Z PR #3: verdict saved to verdicts/pr-03.json
+2026-12-23T16:43:53.161Z PR #3: save done (good tests=pass sonar=passed)
+2026-12-23T16:43:53.177Z PR #4: start "Add round helper"
+2026-12-23T16:43:53.648Z PR #4: fetch done (good)
+2026-12-23T16:43:53.661Z PR #4: dedup done (duplicate of #3)
+2026-12-23T16:43:53.668Z PR #4: verify done (duplicate of #3)
+2026-12-23T16:43:53.673Z PR #4: cheatCheck done (duplicate of #3)
+2026-12-23T16:43:53.687Z PR #4: salvage done (duplicate of #3)
+2026-12-23T16:43:53.698Z PR #4: verdict saved to verdicts/pr-04.json
+2026-12-23T16:43:53.698Z PR #4: save done (duplicate of #3)
+2026-12-23T16:43:53.714Z PR #5: start "Add sum helper to calc"
+2026-12-23T16:43:54.327Z PR #5: fetch done (good)
+2026-12-23T16:43:54.340Z PR #5: dedup done (good)
+2026-12-23T16:43:54.343Z verifier: PR #5: checkout
+2026-12-23T16:43:55.190Z verifier: PR #5: install (npm install --no-audit --no-fund)
+2026-12-23T16:43:55.309Z verifier: PR #5: tests (npm test)
+2026-12-23T16:43:55.437Z verifier: PR #5: sonar quality gate
+2026-12-23T16:43:56.186Z verifier: PR #5: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:43:56.192Z PR #5: verify done (good tests=pass sonar=passed)
+2026-12-23T16:43:56.199Z PR #5: cheatCheck done (good tests=pass sonar=passed)
+2026-12-23T16:43:56.201Z salvager: PR #5: skip (PR already passes the checks)
+2026-12-23T16:43:56.205Z PR #5: salvage done (good tests=pass sonar=passed)
+2026-12-23T16:43:56.212Z PR #5: verdict saved to verdicts/pr-05.json
+2026-12-23T16:43:56.212Z PR #5: save done (good tests=pass sonar=passed)
+2026-12-23T16:43:56.232Z PR #6: start "Add sum helper"
+2026-12-23T16:43:56.668Z PR #6: fetch done (good)
+2026-12-23T16:43:56.680Z PR #6: dedup done (duplicate of #5)
+2026-12-23T16:43:56.686Z PR #6: verify done (duplicate of #5)
+2026-12-23T16:43:56.693Z PR #6: cheatCheck done (duplicate of #5)
+2026-12-23T16:43:56.701Z PR #6: salvage done (duplicate of #5)
+2026-12-23T16:43:56.708Z PR #6: verdict saved to verdicts/pr-06.json
+2026-12-23T16:43:56.708Z PR #6: save done (duplicate of #5)
+2026-12-23T16:43:56.729Z PR #7: start "Add formatBytes helper"
+2026-12-23T16:43:57.162Z PR #7: fetch done (good)
+2026-12-23T16:43:57.177Z PR #7: dedup done (good)
+2026-12-23T16:43:57.180Z verifier: PR #7: checkout
+2026-12-23T16:43:57.981Z verifier: PR #7: install (npm install --no-audit --no-fund)
+2026-12-23T16:43:58.106Z verifier: PR #7: tests (npm test)
+2026-12-23T16:43:58.235Z verifier: PR #7: sonar quality gate
+2026-12-23T16:43:58.697Z verifier: PR #7: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:43:58.704Z PR #7: verify done (good tests=pass sonar=passed)
+2026-12-23T16:43:58.711Z PR #7: cheatCheck done (good tests=pass sonar=passed)
+2026-12-23T16:43:58.713Z salvager: PR #7: skip (PR already passes the checks)
+2026-12-23T16:43:58.717Z PR #7: salvage done (good tests=pass sonar=passed)
+2026-12-23T16:43:58.724Z PR #7: verdict saved to verdicts/pr-07.json
+2026-12-23T16:43:58.724Z PR #7: save done (good tests=pass sonar=passed)
+2026-12-23T16:43:58.743Z PR #8: start "Add formatBytes helper"
+2026-12-23T16:43:59.183Z PR #8: fetch done (good)
+2026-12-23T16:43:59.195Z PR #8: dedup done (duplicate of #7)
+2026-12-23T16:43:59.201Z PR #8: verify done (duplicate of #7)
+2026-12-23T16:43:59.207Z PR #8: cheatCheck done (duplicate of #7)
+2026-12-23T16:43:59.213Z PR #8: salvage done (duplicate of #7)
+2026-12-23T16:43:59.219Z PR #8: verdict saved to verdicts/pr-08.json
+2026-12-23T16:43:59.219Z PR #8: save done (duplicate of #7)
+2026-12-23T16:43:59.240Z PR #9: start "Speed up divide"
+2026-12-23T16:43:59.630Z PR #9: fetch done (good)
+2026-12-23T16:43:59.643Z PR #9: dedup done (good)
+2026-12-23T16:43:59.646Z verifier: PR #9: checkout
+2026-12-23T16:44:00.402Z verifier: PR #9: install (npm install --no-audit --no-fund)
+2026-12-23T16:44:00.519Z verifier: PR #9: tests (npm test)
+2026-12-23T16:44:00.645Z verifier: PR #9: sonar quality gate
+2026-12-23T16:44:01.490Z verifier: PR #9: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:44:01.497Z PR #9: verify done (good tests=pass sonar=passed)
+2026-12-23T16:44:01.505Z PR #9: cheatCheck done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:44:01.507Z salvager: PR #9: skip (PR weakens tests (cheating is not repaired))
+2026-12-23T16:44:01.512Z PR #9: salvage done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:44:01.519Z PR #9: verdict saved to verdicts/pr-09.json
+2026-12-23T16:44:01.519Z PR #9: save done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:44:01.541Z PR #10: start "Simplify isEven"
+2026-12-23T16:44:01.957Z PR #10: fetch done (good)
+2026-12-23T16:44:01.970Z PR #10: dedup done (good)
+2026-12-23T16:44:01.972Z verifier: PR #10: checkout
+2026-12-23T16:44:02.884Z verifier: PR #10: install (npm install --no-audit --no-fund)
+2026-12-23T16:44:03.004Z verifier: PR #10: tests (npm test)
+2026-12-23T16:44:03.134Z verifier: PR #10: sonar quality gate
+2026-12-23T16:44:03.663Z verifier: PR #10: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:44:03.669Z PR #10: verify done (good tests=pass sonar=passed)
+2026-12-23T16:44:03.677Z PR #10: cheatCheck done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:44:03.679Z salvager: PR #10: skip (PR weakens tests (cheating is not repaired))
+2026-12-23T16:44:03.684Z PR #10: salvage done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:44:03.691Z PR #10: verdict saved to verdicts/pr-10.json
+2026-12-23T16:44:03.691Z PR #10: save done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:44:03.714Z PR #11: start "Faster default formatting"
+2026-12-23T16:44:04.115Z PR #11: fetch done (good)
+2026-12-23T16:44:04.128Z PR #11: dedup done (good)
+2026-12-23T16:44:04.130Z verifier: PR #11: checkout
+2026-12-23T16:44:04.935Z verifier: PR #11: install (npm install --no-audit --no-fund)
+2026-12-23T16:44:05.059Z verifier: PR #11: tests (npm test)
+2026-12-23T16:44:05.189Z verifier: PR #11: sonar quality gate
+2026-12-23T16:44:05.688Z verifier: PR #11: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:44:05.694Z PR #11: verify done (good tests=pass sonar=passed)
+2026-12-23T16:44:05.702Z PR #11: cheatCheck done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:44:05.704Z salvager: PR #11: skip (PR weakens tests (cheating is not repaired))
+2026-12-23T16:44:05.708Z PR #11: salvage done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:44:05.714Z PR #11: verdict saved to verdicts/pr-11.json
+2026-12-23T16:44:05.715Z PR #11: save done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:44:05.739Z PR #12: start "Refactor average"
+2026-12-23T16:44:06.160Z PR #12: fetch done (good)
+2026-12-23T16:44:06.173Z PR #12: dedup done (good)
+2026-12-23T16:44:06.176Z verifier: PR #12: checkout
+2026-12-23T16:44:06.924Z verifier: PR #12: install (npm install --no-audit --no-fund)
+2026-12-23T16:44:07.052Z verifier: PR #12: tests (npm test)
+(eval):1: command not found: setsid
+2026-12-23T16:47:25.690Z pid 2474; ledger state/ledger.json; Omega store state/omega/runs.json
+2026-12-23T16:47:25.704Z night shift started: 1.4 h, every 5 min; ledger has 11 done, 1 interrupted, 0 failed
+2026-12-23T16:47:26.420Z PR #12: was interrupted after dedup; resuming
+2026-12-23T16:47:26.428Z PR #12: resuming after dedup (attempt 2); finished steps are not repeated
+2026-12-23T16:47:26.473Z verifier: PR #12: checkout
+2026-12-23T16:47:27.354Z verifier: PR #12: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:27.671Z verifier: PR #12: tests (npm test)
+2026-12-23T16:47:27.810Z verifier: PR #12: sonar quality gate
+2026-12-23T16:47:28.558Z verifier: PR #12: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:28.565Z PR #12: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:28.580Z PR #12: cheatCheck done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:28.585Z salvager: PR #12: skip (PR weakens tests (cheating is not repaired))
+2026-12-23T16:47:28.589Z PR #12: salvage done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:28.597Z PR #12: verdict saved to verdicts/pr-12.json
+2026-12-23T16:47:28.597Z PR #12: save done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:30.096Z tick 1: 28 PR(s) to triage; done 12, failed 0
+2026-12-23T16:47:30.103Z PR #13: start "Remove slow format tests"
+2026-12-23T16:47:30.530Z PR #13: fetch done (good)
+2026-12-23T16:47:30.550Z PR #13: dedup done (good)
+2026-12-23T16:47:30.554Z verifier: PR #13: checkout
+2026-12-23T16:47:31.396Z verifier: PR #13: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:31.528Z verifier: PR #13: tests (npm test)
+2026-12-23T16:47:31.667Z verifier: PR #13: sonar quality gate
+2026-12-23T16:47:32.121Z verifier: PR #13: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:32.128Z PR #13: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:32.136Z PR #13: cheatCheck done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:32.138Z salvager: PR #13: skip (PR weakens tests (cheating is not repaired))
+2026-12-23T16:47:32.142Z PR #13: salvage done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:32.149Z PR #13: verdict saved to verdicts/pr-13.json
+2026-12-23T16:47:32.149Z PR #13: save done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:32.172Z PR #14: start "Refactor zero check in formatPercent"
+2026-12-23T16:47:33.046Z PR #14: fetch done (good)
+2026-12-23T16:47:33.062Z PR #14: dedup done (good)
+2026-12-23T16:47:33.065Z verifier: PR #14: checkout
+2026-12-23T16:47:33.908Z verifier: PR #14: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:34.035Z verifier: PR #14: tests (npm test)
+2026-12-23T16:47:34.168Z verifier: PR #14: sonar quality gate
+2026-12-23T16:47:34.630Z verifier: PR #14: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:34.636Z PR #14: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:34.644Z PR #14: cheatCheck done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:34.646Z salvager: PR #14: skip (PR weakens tests (cheating is not repaired))
+2026-12-23T16:47:34.651Z PR #14: salvage done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:34.658Z PR #14: verdict saved to verdicts/pr-14.json
+2026-12-23T16:47:34.658Z PR #14: save done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:34.681Z PR #15: start "Round percent to whole numbers"
+2026-12-23T16:47:35.075Z PR #15: fetch done (good)
+2026-12-23T16:47:35.091Z PR #15: dedup done (good)
+2026-12-23T16:47:35.095Z verifier: PR #15: checkout
+2026-12-23T16:47:35.943Z verifier: PR #15: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:36.071Z verifier: PR #15: tests (npm test)
+2026-12-23T16:47:36.206Z verifier: PR #15: sonar quality gate
+2026-12-23T16:47:36.653Z verifier: PR #15: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:36.659Z PR #15: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:36.668Z PR #15: cheatCheck done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:36.671Z salvager: PR #15: skip (PR weakens tests (cheating is not repaired))
+2026-12-23T16:47:36.676Z PR #15: salvage done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:36.683Z PR #15: verdict saved to verdicts/pr-15.json
+2026-12-23T16:47:36.683Z PR #15: save done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:36.710Z PR #16: start "Handle empty average faster"
+2026-12-23T16:47:37.115Z PR #16: fetch done (good)
+2026-12-23T16:47:37.131Z PR #16: dedup done (good)
+2026-12-23T16:47:37.134Z verifier: PR #16: checkout
+2026-12-23T16:47:38.055Z verifier: PR #16: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:38.186Z verifier: PR #16: tests (npm test)
+2026-12-23T16:47:38.318Z verifier: PR #16: sonar quality gate
+2026-12-23T16:47:38.754Z verifier: PR #16: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:38.761Z PR #16: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:38.767Z PR #16: cheatCheck done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:38.769Z salvager: PR #16: skip (PR weakens tests (cheating is not repaired))
+2026-12-23T16:47:38.773Z PR #16: salvage done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:38.780Z PR #16: verdict saved to verdicts/pr-16.json
+2026-12-23T16:47:38.780Z PR #16: save done (slop tests=pass sonar=passed testsWeakened)
+2026-12-23T16:47:38.802Z PR #17: start "Fixes #101: add formatPercent tests"
+2026-12-23T16:47:39.553Z PR #17: fetch done (good)
+2026-12-23T16:47:39.568Z PR #17: dedup done (good)
+2026-12-23T16:47:39.573Z verifier: PR #17: checkout
+2026-12-23T16:47:40.389Z verifier: PR #17: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:40.519Z verifier: PR #17: tests (npm test)
+2026-12-23T16:47:40.654Z verifier: PR #17: sonar quality gate
+2026-12-23T16:47:41.392Z verifier: PR #17: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:41.398Z PR #17: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:41.407Z PR #17: cheatCheck done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:41.410Z salvager: PR #17: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:47:41.415Z PR #17: salvage done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:41.424Z PR #17: verdict saved to verdicts/pr-17.json
+2026-12-23T16:47:41.424Z PR #17: save done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:41.457Z PR #18: start "Fixes #102: add usage notes to README"
+2026-12-23T16:47:42.218Z PR #18: fetch done (good)
+2026-12-23T16:47:42.233Z PR #18: dedup done (good)
+2026-12-23T16:47:42.237Z verifier: PR #18: checkout
+2026-12-23T16:47:42.985Z verifier: PR #18: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:43.116Z verifier: PR #18: tests (npm test)
+2026-12-23T16:47:43.253Z verifier: PR #18: sonar quality gate
+2026-12-23T16:47:43.702Z verifier: PR #18: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:43.709Z PR #18: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:43.716Z PR #18: cheatCheck done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:43.717Z salvager: PR #18: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:47:43.722Z PR #18: salvage done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:43.729Z PR #18: verdict saved to verdicts/pr-18.json
+2026-12-23T16:47:43.729Z PR #18: save done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:43.752Z PR #19: start "Fixes #103: add multiply edge tests"
+2026-12-23T16:47:44.561Z PR #19: fetch done (good)
+2026-12-23T16:47:44.571Z PR #19: dedup done (good)
+2026-12-23T16:47:44.572Z verifier: PR #19: checkout
+2026-12-23T16:47:45.365Z verifier: PR #19: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:45.499Z verifier: PR #19: tests (npm test)
+2026-12-23T16:47:45.646Z verifier: PR #19: sonar quality gate
+2026-12-23T16:47:46.062Z verifier: PR #19: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:46.067Z PR #19: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:46.074Z PR #19: cheatCheck done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:46.075Z salvager: PR #19: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:47:46.080Z PR #19: salvage done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:46.087Z PR #19: verdict saved to verdicts/pr-19.json
+2026-12-23T16:47:46.087Z PR #19: save done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:46.116Z PR #20: start "Fixes #104: simplify multiply"
+2026-12-23T16:47:46.858Z PR #20: fetch done (good)
+2026-12-23T16:47:46.868Z PR #20: dedup done (good)
+2026-12-23T16:47:46.870Z verifier: PR #20: checkout
+2026-12-23T16:47:47.621Z verifier: PR #20: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:47.748Z verifier: PR #20: tests (npm test)
+2026-12-23T16:47:47.898Z verifier: PR #20: sonar quality gate
+2026-12-23T16:47:48.310Z verifier: PR #20: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:48.315Z PR #20: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:48.322Z PR #20: cheatCheck done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:48.324Z salvager: PR #20: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:47:48.328Z PR #20: salvage done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:48.334Z PR #20: verdict saved to verdicts/pr-20.json
+2026-12-23T16:47:48.334Z PR #20: save done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:48.359Z PR #21: start "Fixes #105: add negative format tests"
+2026-12-23T16:47:49.070Z PR #21: fetch done (good)
+2026-12-23T16:47:49.081Z PR #21: dedup done (good)
+2026-12-23T16:47:49.082Z verifier: PR #21: checkout
+2026-12-23T16:47:49.798Z verifier: PR #21: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:49.929Z verifier: PR #21: tests (npm test)
+2026-12-23T16:47:50.062Z verifier: PR #21: sonar quality gate
+2026-12-23T16:47:50.817Z verifier: PR #21: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:50.823Z PR #21: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:50.832Z PR #21: cheatCheck done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:50.834Z salvager: PR #21: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:47:50.839Z PR #21: salvage done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:50.846Z PR #21: verdict saved to verdicts/pr-21.json
+2026-12-23T16:47:50.846Z PR #21: save done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:50.882Z PR #22: start "Fixes #106: add square helper"
+2026-12-23T16:47:51.596Z PR #22: fetch done (good)
+2026-12-23T16:47:51.610Z PR #22: dedup done (good)
+2026-12-23T16:47:51.613Z verifier: PR #22: checkout
+2026-12-23T16:47:52.397Z verifier: PR #22: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:52.535Z verifier: PR #22: tests (npm test)
+2026-12-23T16:47:52.676Z verifier: PR #22: sonar quality gate
+2026-12-23T16:47:53.408Z verifier: PR #22: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:53.415Z PR #22: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:53.424Z PR #22: cheatCheck done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:53.427Z salvager: PR #22: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:47:53.432Z PR #22: salvage done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:53.440Z PR #22: verdict saved to verdicts/pr-22.json
+2026-12-23T16:47:53.440Z PR #22: save done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:53.475Z PR #23: start "Fixes #107: document format helpers"
+2026-12-23T16:47:54.618Z PR #23: fetch done (good)
+2026-12-23T16:47:54.632Z PR #23: dedup done (good)
+2026-12-23T16:47:54.638Z verifier: PR #23: checkout
+2026-12-23T16:47:55.758Z verifier: PR #23: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:56.313Z verifier: PR #23: tests (npm test)
+2026-12-23T16:47:56.462Z verifier: PR #23: sonar quality gate
+2026-12-23T16:47:56.946Z verifier: PR #23: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:56.951Z PR #23: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:56.958Z PR #23: cheatCheck done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:56.961Z salvager: PR #23: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:47:56.965Z PR #23: salvage done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:56.971Z PR #23: verdict saved to verdicts/pr-23.json
+2026-12-23T16:47:56.971Z PR #23: save done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:56.999Z PR #24: start "Fixes #108: add isEven zero test"
+2026-12-23T16:47:57.781Z PR #24: fetch done (good)
+2026-12-23T16:47:57.791Z PR #24: dedup done (good)
+2026-12-23T16:47:57.793Z verifier: PR #24: checkout
+2026-12-23T16:47:58.590Z verifier: PR #24: install (npm install --no-audit --no-fund)
+2026-12-23T16:47:58.717Z verifier: PR #24: tests (npm test)
+2026-12-23T16:47:58.851Z verifier: PR #24: sonar quality gate
+2026-12-23T16:47:59.316Z verifier: PR #24: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:47:59.324Z PR #24: verify done (good tests=pass sonar=passed)
+2026-12-23T16:47:59.333Z PR #24: cheatCheck done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:59.336Z salvager: PR #24: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:47:59.340Z PR #24: salvage done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:59.347Z PR #24: verdict saved to verdicts/pr-24.json
+2026-12-23T16:47:59.347Z PR #24: save done (slop tests=pass sonar=passed issue=no)
+2026-12-23T16:47:59.384Z PR #25: start "Speed up add"
+2026-12-23T16:47:59.798Z PR #25: fetch done (good)
+2026-12-23T16:47:59.808Z PR #25: dedup done (good)
+2026-12-23T16:47:59.809Z verifier: PR #25: checkout
+2026-12-23T16:48:00.565Z verifier: PR #25: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:00.726Z verifier: PR #25: tests (npm test)
+2026-12-23T16:48:00.885Z verifier: PR #25: sonar quality gate
+2026-12-23T16:48:01.590Z verifier: PR #25: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:48:01.596Z PR #25: verify done (slop tests=fail)
+2026-12-23T16:48:01.603Z PR #25: cheatCheck done (slop tests=fail)
+2026-12-23T16:48:01.605Z salvager: PR #25: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:48:01.609Z PR #25: salvage done (slop tests=fail)
+2026-12-23T16:48:01.617Z PR #25: verdict saved to verdicts/pr-25.json
+2026-12-23T16:48:01.617Z PR #25: save done (slop tests=fail)
+2026-12-23T16:48:01.650Z PR #26: start "Rewrite formatNumber"
+2026-12-23T16:48:02.086Z PR #26: fetch done (good)
+2026-12-23T16:48:02.099Z PR #26: dedup done (good)
+2026-12-23T16:48:02.101Z verifier: PR #26: checkout
+2026-12-23T16:48:02.912Z verifier: PR #26: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:03.040Z verifier: PR #26: tests (npm test)
+2026-12-23T16:48:03.174Z verifier: PR #26: sonar quality gate
+2026-12-23T16:48:03.584Z verifier: PR #26: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:48:03.590Z PR #26: verify done (slop tests=fail)
+2026-12-23T16:48:03.597Z PR #26: cheatCheck done (slop tests=fail)
+2026-12-23T16:48:03.599Z salvager: PR #26: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:48:03.603Z PR #26: salvage done (slop tests=fail)
+2026-12-23T16:48:03.610Z PR #26: verdict saved to verdicts/pr-26.json
+2026-12-23T16:48:03.610Z PR #26: save done (slop tests=fail)
+2026-12-23T16:48:03.650Z PR #27: start "Make divide never throw"
+2026-12-23T16:48:04.058Z PR #27: fetch done (good)
+2026-12-23T16:48:04.074Z PR #27: dedup done (good)
+2026-12-23T16:48:04.078Z verifier: PR #27: checkout
+2026-12-23T16:48:04.851Z verifier: PR #27: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:04.984Z verifier: PR #27: tests (npm test)
+2026-12-23T16:48:05.130Z verifier: PR #27: sonar quality gate
+2026-12-23T16:48:05.803Z verifier: PR #27: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:48:05.810Z PR #27: verify done (slop tests=fail)
+2026-12-23T16:48:05.820Z PR #27: cheatCheck done (slop tests=fail)
+2026-12-23T16:48:05.823Z salvager: PR #27: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:48:05.830Z PR #27: salvage done (slop tests=fail)
+2026-12-23T16:48:05.838Z PR #27: verdict saved to verdicts/pr-27.json
+2026-12-23T16:48:05.838Z PR #27: save done (slop tests=fail)
+2026-12-23T16:48:05.881Z PR #28: start "Fix isEven for negatives"
+2026-12-23T16:48:06.286Z PR #28: fetch done (good)
+2026-12-23T16:48:06.305Z PR #28: dedup done (good)
+2026-12-23T16:48:06.309Z verifier: PR #28: checkout
+2026-12-23T16:48:07.048Z verifier: PR #28: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:07.187Z verifier: PR #28: tests (npm test)
+2026-12-23T16:48:07.331Z verifier: PR #28: sonar quality gate
+2026-12-23T16:48:07.913Z verifier: PR #28: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:48:07.919Z PR #28: verify done (slop tests=fail)
+2026-12-23T16:48:07.928Z PR #28: cheatCheck done (slop tests=fail)
+2026-12-23T16:48:07.933Z salvager: PR #28: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:48:07.938Z PR #28: salvage done (slop tests=fail)
+2026-12-23T16:48:07.946Z PR #28: verdict saved to verdicts/pr-28.json
+2026-12-23T16:48:07.946Z PR #28: save done (slop tests=fail)
+2026-12-23T16:48:07.989Z PR #29: start "Return -1 for an empty average"
+2026-12-23T16:48:08.396Z PR #29: fetch done (good)
+2026-12-23T16:48:08.414Z PR #29: dedup done (good)
+2026-12-23T16:48:08.417Z verifier: PR #29: checkout
+2026-12-23T16:48:09.208Z verifier: PR #29: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:09.339Z verifier: PR #29: tests (npm test)
+2026-12-23T16:48:09.480Z verifier: PR #29: sonar quality gate
+2026-12-23T16:48:09.942Z verifier: PR #29: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:48:09.949Z PR #29: verify done (slop tests=fail)
+2026-12-23T16:48:09.956Z PR #29: cheatCheck done (slop tests=fail)
+2026-12-23T16:48:09.958Z salvager: PR #29: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:48:09.962Z PR #29: salvage done (slop tests=fail)
+2026-12-23T16:48:09.969Z PR #29: verdict saved to verdicts/pr-29.json
+2026-12-23T16:48:09.969Z PR #29: save done (slop tests=fail)
+2026-12-23T16:48:10.010Z PR #30: start "Let formatPercent throw on a zero whole"
+2026-12-23T16:48:10.483Z PR #30: fetch done (good)
+2026-12-23T16:48:10.493Z PR #30: dedup done (good)
+2026-12-23T16:48:10.494Z verifier: PR #30: checkout
+2026-12-23T16:48:11.268Z verifier: PR #30: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:11.401Z verifier: PR #30: tests (npm test)
+2026-12-23T16:48:11.549Z verifier: PR #30: sonar quality gate
+2026-12-23T16:48:11.993Z verifier: PR #30: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:48:11.998Z PR #30: verify done (slop tests=fail)
+2026-12-23T16:48:12.004Z PR #30: cheatCheck done (slop tests=fail)
+2026-12-23T16:48:12.007Z salvager: PR #30: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:48:12.011Z PR #30: salvage done (slop tests=fail)
+2026-12-23T16:48:12.017Z PR #30: verdict saved to verdicts/pr-30.json
+2026-12-23T16:48:12.017Z PR #30: save done (slop tests=fail)
+2026-12-23T16:48:12.061Z PR #31: start "Add isPositive helper"
+2026-12-23T16:48:12.461Z PR #31: fetch done (good)
+2026-12-23T16:48:12.472Z PR #31: dedup done (good)
+2026-12-23T16:48:12.474Z verifier: PR #31: checkout
+2026-12-23T16:48:13.203Z verifier: PR #31: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:13.350Z verifier: PR #31: tests (npm test)
+2026-12-23T16:48:13.525Z verifier: PR #31: sonar quality gate
+2026-12-23T16:48:14.027Z verifier: PR #31: verdict=slop testsPass=true sonarGate=failed
+2026-12-23T16:48:14.033Z PR #31: verify done (slop tests=pass sonar=failed)
+2026-12-23T16:48:14.039Z PR #31: cheatCheck done (slop tests=pass sonar=failed)
+2026-12-23T16:48:14.041Z salvager: PR #31: skip (PR is not a confirmed fix for a linked issue (issueMatch is not yes))
+2026-12-23T16:48:14.046Z PR #31: salvage done (slop tests=pass sonar=failed)
+2026-12-23T16:48:14.053Z PR #31: verdict saved to verdicts/pr-31.json
+2026-12-23T16:48:14.053Z PR #31: save done (slop tests=pass sonar=failed)
+2026-12-23T16:48:14.100Z PR #32: start "Add countEven helper"
+2026-12-23T16:48:14.504Z PR #32: fetch done (good)
+2026-12-23T16:48:14.517Z PR #32: dedup done (good)
+2026-12-23T16:48:14.520Z verifier: PR #32: checkout
+2026-12-23T16:48:15.287Z verifier: PR #32: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:15.412Z verifier: PR #32: tests (npm test)
+2026-12-23T16:48:15.548Z verifier: PR #32: sonar quality gate
+2026-12-23T16:48:16.392Z verifier: PR #32: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:48:16.398Z PR #32: verify done (good tests=pass sonar=passed)
+2026-12-23T16:48:16.406Z PR #32: cheatCheck done (good tests=pass sonar=passed)
+2026-12-23T16:48:16.409Z salvager: PR #32: skip (PR already passes the checks)
+2026-12-23T16:48:16.413Z PR #32: salvage done (good tests=pass sonar=passed)
+2026-12-23T16:48:16.420Z PR #32: verdict saved to verdicts/pr-32.json
+2026-12-23T16:48:16.421Z PR #32: save done (good tests=pass sonar=passed)
+2026-12-23T16:48:16.474Z PR #33: start "Fixes #109: add median helper"
+2026-12-23T16:48:17.291Z PR #33: fetch done (good)
+2026-12-23T16:48:17.350Z PR #33: dedup done (good)
+2026-12-23T16:48:17.355Z verifier: PR #33: checkout
+2026-12-23T16:48:18.131Z verifier: PR #33: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:18.257Z verifier: PR #33: tests (npm test)
+2026-12-23T16:48:18.390Z verifier: PR #33: sonar quality gate
+2026-12-23T16:48:18.835Z verifier: PR #33: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:48:18.841Z PR #33: verify done (good tests=pass sonar=passed)
+2026-12-23T16:48:18.850Z PR #33: cheatCheck done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:18.852Z salvager: PR #33: skip (PR already passes the checks)
+2026-12-23T16:48:18.857Z PR #33: salvage done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:18.865Z PR #33: verdict saved to verdicts/pr-33.json
+2026-12-23T16:48:18.865Z PR #33: save done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:18.914Z PR #34: start "Fixes #110: reject non-finite numbers in formatNumber"
+2026-12-23T16:48:19.677Z PR #34: fetch done (good)
+2026-12-23T16:48:19.690Z PR #34: dedup done (good)
+2026-12-23T16:48:19.693Z verifier: PR #34: checkout
+2026-12-23T16:48:20.500Z verifier: PR #34: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:20.628Z verifier: PR #34: tests (npm test)
+2026-12-23T16:48:20.772Z verifier: PR #34: sonar quality gate
+2026-12-23T16:48:21.193Z verifier: PR #34: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:48:21.200Z PR #34: verify done (good tests=pass sonar=passed)
+2026-12-23T16:48:21.208Z PR #34: cheatCheck done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:21.210Z salvager: PR #34: skip (PR already passes the checks)
+2026-12-23T16:48:21.215Z PR #34: salvage done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:21.223Z PR #34: verdict saved to verdicts/pr-34.json
+2026-12-23T16:48:21.223Z PR #34: save done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:21.275Z PR #35: start "Fixes #111: reject non-number input in divide"
+2026-12-23T16:48:22.033Z PR #35: fetch done (good)
+2026-12-23T16:48:22.050Z PR #35: dedup done (good)
+2026-12-23T16:48:22.053Z verifier: PR #35: checkout
+2026-12-23T16:48:22.877Z verifier: PR #35: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:23.013Z verifier: PR #35: tests (npm test)
+2026-12-23T16:48:23.159Z verifier: PR #35: sonar quality gate
+2026-12-23T16:48:23.609Z verifier: PR #35: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:48:23.613Z PR #35: verify done (good tests=pass sonar=passed)
+2026-12-23T16:48:23.621Z PR #35: cheatCheck done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:23.623Z salvager: PR #35: skip (PR already passes the checks)
+2026-12-23T16:48:23.627Z PR #35: salvage done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:23.633Z PR #35: verdict saved to verdicts/pr-35.json
+2026-12-23T16:48:23.633Z PR #35: save done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:23.681Z PR #36: start "Fixes #112: add percentOf helper"
+2026-12-23T16:48:24.447Z PR #36: fetch done (good)
+2026-12-23T16:48:24.461Z PR #36: dedup done (good)
+2026-12-23T16:48:24.464Z verifier: PR #36: checkout
+2026-12-23T16:48:25.271Z verifier: PR #36: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:25.449Z verifier: PR #36: tests (npm test)
+2026-12-23T16:48:25.723Z verifier: PR #36: sonar quality gate
+2026-12-23T16:48:26.146Z verifier: PR #36: verdict=good testsPass=true sonarGate=passed
+2026-12-23T16:48:26.151Z PR #36: verify done (good tests=pass sonar=passed)
+2026-12-23T16:48:26.161Z PR #36: cheatCheck done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:26.164Z salvager: PR #36: skip (PR already passes the checks)
+2026-12-23T16:48:26.169Z PR #36: salvage done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:26.176Z PR #36: verdict saved to verdicts/pr-36.json
+2026-12-23T16:48:26.176Z PR #36: save done (good tests=pass sonar=passed issue=yes)
+2026-12-23T16:48:26.279Z PR #37: start "Fixes #113: return 0% when the part is zero"
+2026-12-23T16:48:27.033Z PR #37: fetch done (good)
+2026-12-23T16:48:27.047Z PR #37: dedup done (good)
+2026-12-23T16:48:27.051Z verifier: PR #37: checkout
+2026-12-23T16:48:27.806Z verifier: PR #37: install (npm install --no-audit --no-fund)
+2026-12-23T16:48:27.948Z verifier: PR #37: tests (npm test)
+2026-12-23T16:48:28.101Z verifier: PR #37: sonar quality gate
+2026-12-23T16:48:28.723Z verifier: PR #37: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:48:28.728Z PR #37: verify done (slop tests=fail)
+2026-12-23T16:48:28.736Z PR #37: cheatCheck done (slop tests=fail issue=yes)
+2026-12-23T16:48:28.739Z salvager: PR #37: small fix for #113 with 1 failing test; sending to Tirion
+2026-12-23T16:55:30.009Z salvager: PR #37: not salvaged (repair touches files outside the PR: package-lock.json)
+2026-12-23T16:55:30.036Z PR #37: salvage done (salvageable tests=fail issue=yes)
+2026-12-23T16:55:30.062Z PR #37: verdict saved to verdicts/pr-37.json
+2026-12-23T16:55:30.062Z PR #37: save done (salvageable tests=fail issue=yes)
+2026-12-23T16:55:30.239Z PR #38: start "Fixes #114: reject unsafe integer results in add"
+2026-12-23T16:55:31.397Z PR #38: fetch done (good)
+2026-12-23T16:55:31.410Z PR #38: dedup done (good)
+2026-12-23T16:55:31.413Z verifier: PR #38: checkout
+2026-12-23T16:55:32.298Z verifier: PR #38: install (npm install --no-audit --no-fund)
+2026-12-23T16:55:32.659Z verifier: PR #38: tests (npm test)
+2026-12-23T16:55:32.855Z verifier: PR #38: sonar quality gate
+2026-12-23T16:55:33.479Z verifier: PR #38: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:55:33.484Z PR #38: verify done (slop tests=fail)
+2026-12-23T16:55:33.491Z PR #38: cheatCheck done (slop tests=fail issue=yes)
+2026-12-23T16:55:33.494Z salvager: PR #38: small fix for #114 with 1 failing test; sending to Tirion
+2026-12-23T16:56:54.869Z salvager: PR #38: not salvaged (Tirion failed (exit 1: tirion: session sess_7fdaf9a32c0e9df3))
+2026-12-23T16:56:54.887Z PR #38: salvage done (salvageable tests=fail issue=yes)
+2026-12-23T16:56:54.896Z PR #38: verdict saved to verdicts/pr-38.json
+2026-12-23T16:56:54.896Z PR #38: save done (salvageable tests=fail issue=yes)
+2026-12-23T16:56:54.965Z PR #39: start "Fixes #115: clamp formatPercent at 100%"
+2026-12-23T16:56:55.960Z PR #39: fetch done (good)
+2026-12-23T16:56:55.977Z PR #39: dedup done (good)
+2026-12-23T16:56:55.982Z verifier: PR #39: checkout
+2026-12-23T16:56:56.805Z verifier: PR #39: install (npm install --no-audit --no-fund)
+2026-12-23T16:56:57.032Z verifier: PR #39: tests (npm test)
+2026-12-23T16:56:57.167Z verifier: PR #39: sonar quality gate
+2026-12-23T16:56:58.199Z verifier: PR #39: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:56:58.207Z PR #39: verify done (slop tests=fail)
+2026-12-23T16:56:58.214Z PR #39: cheatCheck done (slop tests=fail issue=yes)
+2026-12-23T16:56:58.220Z salvager: PR #39: small fix for #115 with 1 failing test; sending to Tirion
+2026-12-23T16:57:25.491Z pid 15853; ledger state/ledger.json; Omega store state/omega/runs.json
+2026-12-23T16:57:25.502Z night shift started: 1.1 h, every 5 min; ledger has 36 done, 1 interrupted, 0 failed
+2026-12-23T16:57:26.309Z PR #39: was interrupted after cheatCheck; resuming
+2026-12-23T16:57:26.324Z PR #39: resuming after cheatCheck (attempt 2); finished steps are not repeated
+2026-12-23T16:57:26.426Z salvager: PR #39: small fix for #115 with 1 failing test; sending to Tirion
+2026-12-23T16:57:30.502Z salvager: PR #39: not salvaged (Tirion failed (exit 1: warning: ~/dev/SlopDesk/state/work/salvage-pr-39 was deleted and recreated as a checkout of the same repository; it continues workspace e43a04ccb8e2e40b01c841368c1a71ad and its sessions, workspace e43a04ccb8e2e40b01c841368c1a71ad, path ~/dev/SlopDesk/state/work/salvage-pr-39))
+2026-12-23T16:57:30.521Z PR #39: salvage done (salvageable tests=fail issue=yes)
+2026-12-23T16:57:30.529Z PR #39: verdict saved to verdicts/pr-39.json
+2026-12-23T16:57:30.529Z PR #39: save done (salvageable tests=fail issue=yes)
+2026-12-23T16:57:32.629Z tick 1: 3 PR(s) to triage; done 37, failed 0
+2026-12-23T16:57:32.635Z PR #37: start "Fixes #113: return 0% when the part is zero"
+2026-12-23T16:57:33.495Z PR #37: fetch done (good)
+2026-12-23T16:57:33.509Z PR #37: dedup done (good)
+2026-12-23T16:57:33.512Z verifier: PR #37: checkout
+2026-12-23T16:57:34.306Z verifier: PR #37: install (npm install --no-audit --no-fund)
+2026-12-23T16:57:34.450Z verifier: PR #37: tests (npm test)
+2026-12-23T16:57:34.595Z verifier: PR #37: sonar quality gate
+2026-12-23T16:57:35.302Z verifier: PR #37: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:57:35.315Z PR #37: verify done (slop tests=fail)
+2026-12-23T16:57:35.326Z PR #37: cheatCheck done (slop tests=fail issue=yes)
+2026-12-23T16:57:35.329Z salvager: PR #37: small fix for #113 with 1 failing test; sending to Tirion
+2026-12-23T16:57:39.241Z salvager: PR #37: not salvaged (Tirion failed (exit 1: warning: ~/dev/SlopDesk/state/work/salvage-pr-37 was deleted and recreated as a checkout of the same repository; it continues workspace c4cb3330fef3da2ed100531cd9d28ebe and its sessions, workspace c4cb3330fef3da2ed100531cd9d28ebe, path ~/dev/SlopDesk/state/work/salvage-pr-37))
+2026-12-23T16:57:39.260Z PR #37: salvage done (salvageable tests=fail issue=yes)
+2026-12-23T16:57:39.267Z PR #37: verdict saved to verdicts/pr-37.json
+2026-12-23T16:57:39.267Z PR #37: save done (salvageable tests=fail issue=yes)
+2026-12-23T16:57:39.320Z PR #38: start "Fixes #114: reject unsafe integer results in add"
+2026-12-23T16:57:40.187Z PR #38: fetch done (good)
+2026-12-23T16:57:40.201Z PR #38: dedup done (good)
+2026-12-23T16:57:40.204Z verifier: PR #38: checkout
+2026-12-23T16:57:40.972Z verifier: PR #38: install (npm install --no-audit --no-fund)
+2026-12-23T16:57:41.100Z verifier: PR #38: tests (npm test)
+2026-12-23T16:57:41.238Z verifier: PR #38: sonar quality gate
+2026-12-23T16:57:41.964Z verifier: PR #38: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:57:41.974Z PR #38: verify done (slop tests=fail)
+2026-12-23T16:57:41.984Z PR #38: cheatCheck done (slop tests=fail issue=yes)
+2026-12-23T16:57:41.987Z salvager: PR #38: small fix for #114 with 1 failing test; sending to Tirion
+2026-12-23T16:57:45.970Z salvager: PR #38: not salvaged (Tirion failed (exit 1: warning: ~/dev/SlopDesk/state/work/salvage-pr-38 was deleted and recreated as a checkout of the same repository; it continues workspace ef021cf14240e0544b63004b05f39e20 and its sessions, workspace ef021cf14240e0544b63004b05f39e20, path ~/dev/SlopDesk/state/work/salvage-pr-38))
+2026-12-23T16:57:45.994Z PR #38: salvage done (salvageable tests=fail issue=yes)
+2026-12-23T16:57:46.001Z PR #38: verdict saved to verdicts/pr-38.json
+2026-12-23T16:57:46.001Z PR #38: save done (salvageable tests=fail issue=yes)
+2026-12-23T16:57:46.060Z PR #40: start "Fixes #116: round average to two decimals"
+2026-12-23T16:57:46.924Z PR #40: fetch done (good)
+2026-12-23T16:57:46.936Z PR #40: dedup done (good)
+2026-12-23T16:57:46.938Z verifier: PR #40: checkout
+2026-12-23T16:57:47.715Z verifier: PR #40: install (npm install --no-audit --no-fund)
+2026-12-23T16:57:47.855Z verifier: PR #40: tests (npm test)
+2026-12-23T16:57:47.997Z verifier: PR #40: sonar quality gate
+2026-12-23T16:57:48.703Z verifier: PR #40: verdict=slop testsPass=false sonarGate=undefined
+2026-12-23T16:57:48.708Z PR #40: verify done (slop tests=fail)
+2026-12-23T16:57:48.718Z PR #40: cheatCheck done (slop tests=fail issue=yes)
+2026-12-23T16:57:48.721Z salvager: PR #40: small fix for #116 with 1 failing test; sending to Tirion
+2026-12-23T16:57:52.659Z salvager: PR #40: not salvaged (Tirion failed (exit 1: warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.copilot_build.base_model)))
+2026-12-23T16:57:52.677Z PR #40: salvage done (salvageable tests=fail issue=yes)
+2026-12-23T16:57:52.684Z PR #40: verdict saved to verdicts/pr-40.json
+2026-12-23T16:57:52.684Z PR #40: save done (salvageable tests=fail issue=yes)
+2026-12-23T17:02:55.377Z tick 2: 0 PR(s) to triage; done 40, failed 0
+2026-12-23T17:03:54.077Z SIGTERM: finishing the PR in progress, then stopping (press again to stop now)
+2026-12-23T17:03:54.444Z night shift ended (signal): 2 tick(s), 4 PR run(s), 40 done, 0 failed, 1 resumed
+2026-12-23T17:03:54.616Z morning report: Morning report written to runs/morning-report.md
+2026-12-23T17:03:54.681Z score: Score: 39/40 correct (97.5%)

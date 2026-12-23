@@ -1,0 +1,9 @@
+{
+  "pr": 8,
+  "verdict": "duplicate",
+  "evidence": [
+    "duplicate of #7: 100% same files, 86% same changes"
+  ],
+  "duplicateOf": 7,
+  "testsWeakened": false
+}

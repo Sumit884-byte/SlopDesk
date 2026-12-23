@@ -8,10 +8,12 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "start": "node --disable-warning=OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT src/index.ts",
+    "pull-the-plug": "bash scripts/pull-the-plug.sh",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test tests/*.test.ts",
-    "test:coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info tests/*.test.ts",
+    "test": "node --disable-warning=OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT --test tests/*.test.ts",
+    "test:coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --disable-warning=OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info tests/*.test.ts",
     "fixtures": "node scripts/generate-fixtures.ts",
     "replay": "node scripts/replay-prs.ts",
     "score": "node scripts/score.ts",
@@ -20,5 +22,8 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "typescript": "^5.8.0"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.9.0"
   }
 }

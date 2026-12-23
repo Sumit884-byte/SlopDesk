@@ -5,3 +5,6 @@ coverage/
 state/
 .tmp*/
 *.log.tmp
+
+# demo video is published on YouTube, not kept in the repo
+video/

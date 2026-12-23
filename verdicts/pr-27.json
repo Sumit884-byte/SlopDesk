@@ -1,0 +1,10 @@
+{
+  "pr": 27,
+  "verdict": "slop",
+  "evidence": [
+    "tests failed (exit 1: ✖ divide throws on zero (0.349875ms))",
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400)."
+  ],
+  "testsPass": false,
+  "testsWeakened": false
+}

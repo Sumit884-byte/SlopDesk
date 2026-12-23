@@ -1,0 +1,13 @@
+{
+  "pr": 33,
+  "verdict": "good",
+  "evidence": [
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400).",
+    "tests passed; SonarQube quality gate passed",
+    "issue #109 is about median(), src/calc.js; the PR changes median()"
+  ],
+  "testsPass": true,
+  "sonarGate": "passed",
+  "testsWeakened": false,
+  "issueMatch": "yes"
+}

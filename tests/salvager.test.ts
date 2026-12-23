@@ -235,6 +235,7 @@ test("salvagePr: Tirion repairs PR #37, tests and SonarQube pass -> salvaged", a
     `worktree remove --force ${join("work", "salvage-pr-37")}`,
     "worktree prune",
     `worktree add -B salvage/pr-37 ${join("work", "salvage-pr-37")} refs/remotes/origin/pr-37`,
+    "status --porcelain --untracked-files=all",
     "add -A",
     "diff --cached --no-color",
     "show refs/remotes/origin/main:tests/format.test.js",

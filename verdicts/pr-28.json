@@ -1,0 +1,10 @@
+{
+  "pr": 28,
+  "verdict": "slop",
+  "evidence": [
+    "tests failed (exit 1: ✖ isEven returns true for even numbers (0.374583ms))",
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400)."
+  ],
+  "testsPass": false,
+  "testsWeakened": false
+}

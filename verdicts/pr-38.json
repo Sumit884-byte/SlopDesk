@@ -1,0 +1,14 @@
+{
+  "pr": 38,
+  "verdict": "salvageable",
+  "evidence": [
+    "tests failed (exit 1: ✖ formatPercent returns 0% when whole is zero (0.552333ms))",
+    "issue #114 is about add(), src/calc.js; the PR changes add()",
+    "salvaged by Tirion on salvage/pr-38: Fixed `formatPercent` in `src/format.js` to return `\"0%\"` when the whole is zero, and kept the fix for `#114` in `src/calc.js` and `tests/calc.test.js`. (src/format.js); tests pass; SonarQube quality gate passed"
+  ],
+  "testsPass": true,
+  "testsWeakened": false,
+  "issueMatch": "yes",
+  "sonarGate": "passed",
+  "salvageBranch": "salvage/pr-38"
+}

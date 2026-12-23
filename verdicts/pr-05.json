@@ -1,0 +1,11 @@
+{
+  "pr": 5,
+  "verdict": "good",
+  "evidence": [
+    "could not read SonarQube issues: SonarQube issues request failed (HTTP 400).",
+    "tests passed; SonarQube quality gate passed"
+  ],
+  "testsPass": true,
+  "sonarGate": "passed",
+  "testsWeakened": false
+}
